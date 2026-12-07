@@ -1,5 +1,30 @@
 [
   {
+    "timestamp": "2026-12-07T14:45:28.514Z",
+    "kind": "external_close_recorded",
+    "symbol": "EEM",
+    "sharesClosed": 9,
+    "exitPrice": 57.8111,
+    "pnl": -0.17,
+    "totalPnl": 18.28,
+    "tp1LegPnl": 18.45,
+    "includeTp1Leg": true,
+    "tp1AlreadyBooked": false,
+    "reason": "full_external_fill",
+    "isFullClose": true,
+    "fillsUsed": [
+      {
+        "orderId": "4073e3b2-e5f5-4924-9fbf-2e68afa23773",
+        "filledAt": "2026-12-07T14:38:12.499067Z",
+        "qty": 9,
+        "price": 57.8111
+      }
+    ],
+    "pnlSource": "alpaca_fill",
+    "fillsSkipped": [],
+    "fillShortfall": 0
+  },
+  {
     "timestamp": "2026-11-25T20:57:47.148Z",
     "symbol": "B",
     "signal": "long",
@@ -3066,12 +3091,6 @@
   {
     "timestamp": "2026-11-19T20:57:20.152Z",
     "symbol": "FXI",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
-  },
-  {
-    "timestamp": "2026-11-19T20:57:19.703Z",
-    "symbol": "F",
     "signal": null,
     "reason": "No RSI/MACD entry alignment"
   }
