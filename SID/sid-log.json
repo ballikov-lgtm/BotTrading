@@ -1,5 +1,30 @@
 [
   {
+    "timestamp": "2026-12-08T16:01:27.867Z",
+    "kind": "external_close_recorded",
+    "symbol": "BA",
+    "sharesClosed": 3,
+    "exitPrice": 162.3133,
+    "pnl": -0.26,
+    "totalPnl": 28,
+    "tp1LegPnl": 28.26,
+    "includeTp1Leg": true,
+    "tp1AlreadyBooked": false,
+    "reason": "full_external_fill",
+    "isFullClose": true,
+    "fillsUsed": [
+      {
+        "orderId": "61ed333a-f7e5-4129-8040-a10c80565e54",
+        "filledAt": "2026-12-08T16:00:06.834857Z",
+        "qty": 3,
+        "price": 162.3133
+      }
+    ],
+    "pnlSource": "alpaca_fill",
+    "fillsSkipped": [],
+    "fillShortfall": 0
+  },
+  {
     "timestamp": "2026-12-08T06:14:30.043Z",
     "symbol": "XOM",
     "signal": null,
@@ -3087,11 +3112,5 @@
     "earningsDates": [],
     "orderId": "b9e5f240-5708-4ded-ac3e-5e52c1ff2d2a",
     "reason": "RSI armed long (RSI 30.0) on 2026-11-18 → RSI(36.2) & MACD both up, 3d into 3d arm"
-  },
-  {
-    "timestamp": "2026-11-23T20:57:32.052Z",
-    "symbol": "B",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
   }
 ]
