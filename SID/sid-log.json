@@ -1,5 +1,30 @@
 [
   {
+    "timestamp": "2026-12-10T16:02:08.563Z",
+    "kind": "external_close_recorded",
+    "symbol": "B",
+    "sharesClosed": 15,
+    "exitPrice": 34.5933,
+    "pnl": -0.1,
+    "totalPnl": 33.22,
+    "tp1LegPnl": 33.32,
+    "includeTp1Leg": true,
+    "tp1AlreadyBooked": false,
+    "reason": "full_external_fill",
+    "isFullClose": true,
+    "fillsUsed": [
+      {
+        "orderId": "27bfd1d1-027b-4881-8d0e-2679bb7635cd",
+        "filledAt": "2026-12-10T15:57:10.770828Z",
+        "qty": 15,
+        "price": 34.5933
+      }
+    ],
+    "pnlSource": "alpaca_fill",
+    "fillsSkipped": [],
+    "fillShortfall": 0
+  },
+  {
     "timestamp": "2026-12-10T07:52:06.043Z",
     "symbol": "XOM",
     "signal": null,
@@ -2990,12 +3015,6 @@
   {
     "timestamp": "2026-12-09T03:54:13.403Z",
     "symbol": "HUT",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
-  },
-  {
-    "timestamp": "2026-12-09T03:54:13.024Z",
-    "symbol": "HON",
     "signal": null,
     "reason": "No RSI/MACD entry alignment"
   }
