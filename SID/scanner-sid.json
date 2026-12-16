@@ -1,11 +1,11 @@
 {
-  "scanDate": "2026-12-16T06:13:33.278Z",
+  "scanDate": "2026-12-16T08:12:02.846Z",
   "scannerVersion": "1.0",
   "strategyVersion": "1.1",
   "watchlistVersion": "4.1",
   "tickersScanned": 112,
-  "tickersWithError": 112,
-  "elapsedMs": 216728,
+  "tickersWithError": 1,
+  "elapsedMs": 293347,
   "scoreWeights": {
     "weeklyTrendDirection": 20,
     "weeklyAdxHealthyBand": 20,
@@ -15,452 +15,2894 @@
   },
   "tickers": [
     {
-      "symbol": "AAL",
-      "error": "1 Failed download:\n['AAL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AAPL",
-      "error": "1 Failed download:\n['AAPL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "ABBV",
-      "error": "1 Failed download:\n['ABBV']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "ABT",
-      "error": "1 Failed download:\n['ABT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "ADBE",
-      "error": "1 Failed download:\n['ADBE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AI",
-      "error": "1 Failed download:\n['AI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AMAT",
-      "error": "1 Failed download:\n['AMAT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AMC",
-      "error": "1 Failed download:\n['AMC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AMD",
-      "error": "1 Failed download:\n['AMD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AMZN",
-      "error": "1 Failed download:\n['AMZN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "ARM",
-      "error": "1 Failed download:\n['ARM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AVGO",
-      "error": "1 Failed download:\n['AVGO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "AXP",
-      "error": "1 Failed download:\n['AXP']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "B",
-      "error": "1 Failed download:\n['B']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "BA",
-      "error": "1 Failed download:\n['BA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "BLK",
-      "error": "1 Failed download:\n['BLK']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "BOIL",
-      "error": "1 Failed download:\n['BOIL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "CAT",
-      "error": "1 Failed download:\n['CAT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "COIN",
-      "error": "1 Failed download:\n['COIN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "COST",
-      "error": "1 Failed download:\n['COST']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "CRM",
-      "error": "1 Failed download:\n['CRM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "CSCO",
-      "error": "1 Failed download:\n['CSCO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "CVNA",
-      "error": "1 Failed download:\n['CVNA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "CVX",
-      "error": "1 Failed download:\n['CVX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "DE",
-      "error": "1 Failed download:\n['DE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "DIA",
-      "error": "1 Failed download:\n['DIA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "DIS",
-      "error": "1 Failed download:\n['DIS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "EEM",
-      "error": "1 Failed download:\n['EEM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "EFA",
-      "error": "1 Failed download:\n['EFA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "EWG",
-      "error": "1 Failed download:\n['EWG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "EWJ",
-      "error": "1 Failed download:\n['EWJ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "EWZ",
-      "error": "1 Failed download:\n['EWZ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "EXPE",
-      "error": "1 Failed download:\n['EXPE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "F",
-      "error": "1 Failed download:\n['F']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "FXI",
-      "error": "1 Failed download:\n['FXI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "GDX",
-      "error": "1 Failed download:\n['GDX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "GE",
-      "error": "1 Failed download:\n['GE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "GLD",
-      "error": "1 Failed download:\n['GLD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "GME",
-      "error": "1 Failed download:\n['GME']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "GOOG",
-      "error": "1 Failed download:\n['GOOG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "GS",
-      "error": "1 Failed download:\n['GS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "HD",
-      "error": "1 Failed download:\n['HD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "HON",
-      "error": "1 Failed download:\n['HON']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "HUT",
-      "error": "1 Failed download:\n['HUT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "IBB",
-      "error": "1 Failed download:\n['IBB']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "IBM",
-      "error": "1 Failed download:\n['IBM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "INTC",
-      "error": "1 Failed download:\n['INTC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "IWM",
-      "error": "1 Failed download:\n['IWM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "IYR",
-      "error": "1 Failed download:\n['IYR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "JNJ",
-      "error": "1 Failed download:\n['JNJ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "JNUG",
-      "error": "1 Failed download:\n['JNUG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "JPM",
-      "error": "1 Failed download:\n['JPM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "KHC",
-      "error": "1 Failed download:\n['KHC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "KOLD",
-      "error": "1 Failed download:\n['KOLD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "LCID",
-      "error": "1 Failed download:\n['LCID']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "LLY",
-      "error": "1 Failed download:\n['LLY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "LMT",
-      "error": "1 Failed download:\n['LMT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "LRCX",
-      "error": "1 Failed download:\n['LRCX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "LUV",
-      "error": "1 Failed download:\n['LUV']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "MARA",
-      "error": "1 Failed download:\n['MARA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "MCD",
-      "error": "1 Failed download:\n['MCD']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "MDLZ",
-      "error": "1 Failed download:\n['MDLZ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "META",
-      "error": "1 Failed download:\n['META']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "MRK",
-      "error": "1 Failed download:\n['MRK']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
+      "symbol": "NOW",
+      "status": "SIGNAL_LONG",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 27.4,
+      "macdDirection": "rising",
+      "weeklyAdx": 21.3,
+      "choppinessIdx": 39.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 77.98999786376953,
+      "dailySma50": 112.77,
+      "dailySma200": 111.88,
+      "rsi50Target": 93.72,
+      "note": "RSI oversold + MACD rising — ready to ARM on TV",
+      "transitionedFrom": null
     },
     {
       "symbol": "MSTR",
-      "error": "1 Failed download:\n['MSTR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
+      "status": "SIGNAL_LONG",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 26.8,
+      "macdDirection": "rising",
+      "weeklyAdx": 23.8,
+      "choppinessIdx": 44.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 59.04999923706055,
+      "dailySma50": 115.08,
+      "dailySma200": 127.46,
+      "rsi50Target": 86.7,
+      "note": "RSI oversold + MACD rising — ready to ARM on TV",
+      "transitionedFrom": null
     },
     {
-      "symbol": "NIO",
-      "error": "1 Failed download:\n['NIO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
+      "symbol": "DIS",
+      "status": "SIGNAL_SHORT",
+      "direction": null,
+      "score": 63,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 8,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 70.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 33.5,
+      "choppinessIdx": 32.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 132.2100067138672,
+      "dailySma50": 117.97,
+      "dailySma200": 105.81,
+      "rsi50Target": 125.45,
+      "note": "RSI overbought + MACD falling — ready to ARM on TV",
+      "transitionedFrom": null
     },
     {
-      "symbol": "NKE",
-      "error": "1 Failed download:\n['NKE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
+      "symbol": "CRM",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 24.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.1,
+      "choppinessIdx": 44.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 164.5,
+      "dailySma50": 213.19,
+      "dailySma200": 197.38,
+      "rsi50Target": 192.3,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
     },
     {
-      "symbol": "NOW",
-      "error": "1 Failed download:\n['NOW']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "NUGT",
-      "error": "1 Failed download:\n['NUGT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "NVDA",
-      "error": "1 Failed download:\n['NVDA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "ORCL",
-      "error": "1 Failed download:\n['ORCL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "PFE",
-      "error": "1 Failed download:\n['PFE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "PG",
-      "error": "1 Failed download:\n['PG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "PLTR",
-      "error": "1 Failed download:\n['PLTR']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "PYPL",
-      "error": "1 Failed download:\n['PYPL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "QQQ",
-      "error": "1 Failed download:\n['QQQ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "RIOT",
-      "error": "1 Failed download:\n['RIOT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "RIVN",
-      "error": "1 Failed download:\n['RIVN']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "ROKU",
-      "error": "1 Failed download:\n['ROKU']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "RTX",
-      "error": "1 Failed download:\n['RTX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SBUX",
-      "error": "1 Failed download:\n['SBUX']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SCHW",
-      "error": "1 Failed download:\n['SCHW']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SLV",
-      "error": "1 Failed download:\n['SLV']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SMCI",
-      "error": "1 Failed download:\n['SMCI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SOXL",
-      "error": "1 Failed download:\n['SOXL']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SOXS",
-      "error": "1 Failed download:\n['SOXS']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SPY",
-      "error": "1 Failed download:\n['SPY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "SQQQ",
-      "error": "1 Failed download:\n['SQQQ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "TGT",
-      "error": "1 Failed download:\n['TGT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "TNA",
-      "error": "1 Failed download:\n['TNA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "TQQQ",
-      "error": "1 Failed download:\n['TQQQ']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "TSLA",
-      "error": "1 Failed download:\n['TSLA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "TZA",
-      "error": "1 Failed download:\n['TZA']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "UNG",
-      "error": "1 Failed download:\n['UNG']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "UNH",
-      "error": "1 Failed download:\n['UNH']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "USO",
-      "error": "1 Failed download:\n['USO']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "UVXY",
-      "error": "1 Failed download:\n['UVXY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "V",
-      "error": "1 Failed download:\n['V']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "WFC",
-      "error": "1 Failed download:\n['WFC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "WMT",
-      "error": "1 Failed download:\n['WMT']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XHB",
-      "error": "1 Failed download:\n['XHB']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLC",
-      "error": "1 Failed download:\n['XLC']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLE",
-      "error": "1 Failed download:\n['XLE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLF",
-      "error": "1 Failed download:\n['XLF']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLI",
-      "error": "1 Failed download:\n['XLI']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLK",
-      "error": "1 Failed download:\n['XLK']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLP",
-      "error": "1 Failed download:\n['XLP']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLRE",
-      "error": "1 Failed download:\n['XLRE']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLU",
-      "error": "1 Failed download:\n['XLU']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLV",
-      "error": "1 Failed download:\n['XLV']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
-    },
-    {
-      "symbol": "XLY",
-      "error": "1 Failed download:\n['XLY']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
+      "symbol": "CVX",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 92,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 28.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 24.2,
+      "choppinessIdx": 39.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 196.8800048828125,
+      "dailySma50": 216.05,
+      "dailySma200": 198.57,
+      "rsi50Target": 211.22,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
     },
     {
       "symbol": "XOM",
-      "error": "1 Failed download:\n['XOM']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')"
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 92,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 29.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 22.7,
+      "choppinessIdx": 41.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 151.22999572753906,
+      "dailySma50": 168.47,
+      "dailySma200": 157.57,
+      "rsi50Target": 162.52,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "BA",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 91,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 10.9,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 29.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.6,
+      "choppinessIdx": 36.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 151.1699981689453,
+      "dailySma50": 174.57,
+      "dailySma200": 206.16,
+      "rsi50Target": 167.39,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "GME",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 89,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 9.1,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 21.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 25,
+      "choppinessIdx": 28.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 20.170000076293945,
+      "dailySma50": 25.43,
+      "dailySma200": 22.94,
+      "rsi50Target": 24.89,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AI",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 83,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 19,
+      "macdDirection": "falling",
+      "weeklyAdx": 25.5,
+      "choppinessIdx": 17.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 4.579999923706055,
+      "dailySma50": 10.45,
+      "dailySma200": 9.78,
+      "rsi50Target": 8.53,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "JPM",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 25.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 19.5,
+      "choppinessIdx": 38.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 294.0899963378906,
+      "dailySma50": 329.21,
+      "dailySma200": 325.72,
+      "rsi50Target": 319.99,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "WFC",
+      "status": "OVERSOLD_WAIT_MACD",
+      "direction": null,
+      "score": 74,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 19.1,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 24.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 14.8,
+      "choppinessIdx": 41.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 73.94000244140625,
+      "dailySma50": 82.19,
+      "dailySma200": 82.58,
+      "rsi50Target": 80.53,
+      "note": "RSI oversold but MACD not yet rising",
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "CSCO",
+      "status": "APPROACHING_SHORT",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 67.2,
+      "macdDirection": "rising",
+      "weeklyAdx": 30,
+      "choppinessIdx": 26.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 119.01000213623047,
+      "dailySma50": 105.75,
+      "dailySma200": 104.69,
+      "rsi50Target": 106.84,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "UNH",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 34.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 24.5,
+      "choppinessIdx": 44.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 339.82000732421875,
+      "dailySma50": 381.82,
+      "dailySma200": 373.61,
+      "rsi50Target": 363.81,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLE",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 30.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.1,
+      "choppinessIdx": 40.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 58.279998779296875,
+      "dailySma50": 64.28,
+      "dailySma200": 60.26,
+      "rsi50Target": 62.35,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AMC",
+      "status": "APPROACHING_SHORT",
+      "direction": null,
+      "score": 94,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 13.8,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 65.4,
+      "macdDirection": "rising",
+      "weeklyAdx": 39.7,
+      "choppinessIdx": 38.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 3.740000009536743,
+      "dailySma50": 3.12,
+      "dailySma200": 2.25,
+      "rsi50Target": 3.25,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "NVDA",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 92,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 31.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 29.9,
+      "choppinessIdx": 44.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 123.62000274658203,
+      "dailySma50": 182.63,
+      "dailySma200": 199.97,
+      "rsi50Target": 153.17,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "ADBE",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 33.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.1,
+      "choppinessIdx": 43.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 204.92999267578125,
+      "dailySma50": 236.37,
+      "dailySma200": 243.3,
+      "rsi50Target": 224.48,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLF",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 32.3,
+      "macdDirection": "falling",
+      "weeklyAdx": 16.8,
+      "choppinessIdx": 44.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 53.65999984741211,
+      "dailySma50": 56.19,
+      "dailySma200": 54.3,
+      "rsi50Target": 56.12,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "DIA",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 72,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 11.5,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 33.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 21.4,
+      "choppinessIdx": 47.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 485.30999755859375,
+      "dailySma50": 512.68,
+      "dailySma200": 508.14,
+      "rsi50Target": 505.48,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "EFA",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 71,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 16
+      },
+      "weeklyTrend": "up",
+      "rsi": 34.8,
+      "macdDirection": "falling",
+      "weeklyAdx": 29.2,
+      "choppinessIdx": 44.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 97.52999877929688,
+      "dailySma50": 102.2,
+      "dailySma200": 103.08,
+      "rsi50Target": 100.96,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "MARA",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 71,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 10.8,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 34.8,
+      "macdDirection": "falling",
+      "weeklyAdx": 21.1,
+      "choppinessIdx": 47.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 4.380000114440918,
+      "dailySma50": 6.93,
+      "dailySma200": 10.36,
+      "rsi50Target": 5.91,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SPY",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 71,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 10.8,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 34.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 22.2,
+      "choppinessIdx": 47.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 697.4299926757812,
+      "dailySma50": 747.47,
+      "dailySma200": 735.39,
+      "rsi50Target": 729.17,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "EWG",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 69,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 9.2,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 34.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 17,
+      "choppinessIdx": 48.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 39.18000030517578,
+      "dailySma50": 41.24,
+      "dailySma200": 41.86,
+      "rsi50Target": 40.72,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "MDLZ",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 69,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 14.3,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 34.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 25,
+      "choppinessIdx": 44.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 62.97999954223633,
+      "dailySma50": 64.77,
+      "dailySma200": 61.44,
+      "rsi50Target": 65.75,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "TNA",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 68,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 8.3,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 35,
+      "macdDirection": "falling",
+      "weeklyAdx": 28.3,
+      "choppinessIdx": 49.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 45.27000045776367,
+      "dailySma50": 54.35,
+      "dailySma200": 60.88,
+      "rsi50Target": 51.89,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "BLK",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 66,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 12.5,
+        "dailyChoppinessLow": 13.1,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 32.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 13.1,
+      "choppinessIdx": 46.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 1072.260009765625,
+      "dailySma50": 1141.92,
+      "dailySma200": 1073.31,
+      "rsi50Target": 1139.49,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "GS",
+      "status": "APPROACHING_LONG",
+      "direction": null,
+      "score": 66,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 6.1,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 34.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 25.1,
+      "choppinessIdx": 51,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 778.3200073242188,
+      "dailySma50": 868.13,
+      "dailySma200": 946.3,
+      "rsi50Target": 837.23,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "MCD",
+      "status": "APPROACHING_SHORT",
+      "direction": null,
+      "score": 49,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 3.3,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 5.3,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 65.8,
+      "macdDirection": "rising",
+      "weeklyAdx": 24.1,
+      "choppinessIdx": 51.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 287.5199890136719,
+      "dailySma50": 264.12,
+      "dailySma200": 276.66,
+      "rsi50Target": 276.66,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "DE",
+      "status": "IDLE",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 41.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.3,
+      "choppinessIdx": 44.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 626.1199951171875,
+      "dailySma50": 652.33,
+      "dailySma200": 617.13,
+      "rsi50Target": 649.87,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "GLD",
+      "status": "IDLE",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 42.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.8,
+      "choppinessIdx": 38.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 335.3599853515625,
+      "dailySma50": 359.04,
+      "dailySma200": 396.2,
+      "rsi50Target": 346.58,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "GOOG",
+      "status": "IDLE",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 14.6,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 35.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 22.7,
+      "choppinessIdx": 45.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 263.0400085449219,
+      "dailySma50": 300.56,
+      "dailySma200": 332.39,
+      "rsi50Target": 283.6,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SLV",
+      "status": "IDLE",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 36.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 25.9,
+      "choppinessIdx": 41.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 37.75,
+      "dailySma50": 45.7,
+      "dailySma200": 58.43,
+      "rsi50Target": 41.88,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "USO",
+      "status": "IDLE",
+      "direction": null,
+      "score": 100,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 35.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 20.5,
+      "choppinessIdx": 40.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 129.57000732421875,
+      "dailySma50": 147.54,
+      "dailySma200": 133.55,
+      "rsi50Target": 140.14,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "JNJ",
+      "status": "IDLE",
+      "direction": null,
+      "score": 99,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 14.1,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 39.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 23,
+      "choppinessIdx": 45.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 259.5400085449219,
+      "dailySma50": 267.44,
+      "dailySma200": 252.62,
+      "rsi50Target": 267.98,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "QQQ",
+      "status": "IDLE",
+      "direction": null,
+      "score": 99,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 14.4,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 40.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.7,
+      "choppinessIdx": 45.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 631.7999877929688,
+      "dailySma50": 686.34,
+      "dailySma200": 686.23,
+      "rsi50Target": 659.64,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "TQQQ",
+      "status": "IDLE",
+      "direction": null,
+      "score": 98,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 13,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.9,
+      "choppinessIdx": 46.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 44.060001373291016,
+      "dailySma50": 60.56,
+      "dailySma200": 65.54,
+      "rsi50Target": 51.96,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "IBB",
+      "status": "IDLE",
+      "direction": null,
+      "score": 97,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 12,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 49.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 32.1,
+      "choppinessIdx": 47,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 217.42999267578125,
+      "dailySma50": 213.03,
+      "dailySma200": 191.15,
+      "rsi50Target": 217.74,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "JNUG",
+      "status": "IDLE",
+      "direction": null,
+      "score": 97,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 16.9,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 41.3,
+      "macdDirection": "falling",
+      "weeklyAdx": 14.2,
+      "choppinessIdx": 38.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 87.58000183105469,
+      "dailySma50": 112.51,
+      "dailySma200": 160.34,
+      "rsi50Target": 101.7,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "LMT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 97,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 12,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 54.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 18.2,
+      "choppinessIdx": 47,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 610.3099975585938,
+      "dailySma50": 584.16,
+      "dailySma200": 565.01,
+      "rsi50Target": 601.94,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "INTC",
+      "status": "IDLE",
+      "direction": null,
+      "score": 94,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 8.7,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38,
+      "macdDirection": "falling",
+      "weeklyAdx": 29.2,
+      "choppinessIdx": 49.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 51.86000061035156,
+      "dailySma50": 72.94,
+      "dailySma200": 88.36,
+      "rsi50Target": 61.07,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLK",
+      "status": "IDLE",
+      "direction": null,
+      "score": 94,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 9.2,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 26.9,
+      "choppinessIdx": 48.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 153.19000244140625,
+      "dailySma50": 174.54,
+      "dailySma200": 172.72,
+      "rsi50Target": 163.89,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AMD",
+      "status": "IDLE",
+      "direction": null,
+      "score": 93,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 8,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 41.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 19.9,
+      "choppinessIdx": 49.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 408.5,
+      "dailySma50": 507.18,
+      "dailySma200": 446.85,
+      "rsi50Target": 460.17,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "EWZ",
+      "status": "IDLE",
+      "direction": null,
+      "score": 92,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 37.8,
+      "macdDirection": "falling",
+      "weeklyAdx": 22.2,
+      "choppinessIdx": 39.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 29.829999923706055,
+      "dailySma50": 34.86,
+      "dailySma200": 36.26,
+      "rsi50Target": 31.8,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "PYPL",
+      "status": "IDLE",
+      "direction": null,
+      "score": 92,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 7.1,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 39.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.1,
+      "choppinessIdx": 50.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 54.38999938964844,
+      "dailySma50": 57.15,
+      "dailySma200": 51.52,
+      "rsi50Target": 57.04,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SOXL",
+      "status": "IDLE",
+      "direction": null,
+      "score": 92,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 6.8,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38,
+      "macdDirection": "rising",
+      "weeklyAdx": 24.4,
+      "choppinessIdx": 50.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 30.709999084472656,
+      "dailySma50": 73.11,
+      "dailySma200": 121.58,
+      "rsi50Target": 48,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "NUGT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 89,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 9.4,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 41.8,
+      "macdDirection": "falling",
+      "weeklyAdx": 12.4,
+      "choppinessIdx": 39.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 102.36000061035156,
+      "dailySma50": 124.54,
+      "dailySma200": 156.75,
+      "rsi50Target": 116.45,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "LUV",
+      "status": "IDLE",
+      "direction": null,
+      "score": 86,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 11.5,
+        "dailyChoppinessLow": 9.9,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 42.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 12.9,
+      "choppinessIdx": 48.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 42.16999816894531,
+      "dailySma50": 43.72,
+      "dailySma200": 42.93,
+      "rsi50Target": 44.53,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "CAT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 83,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 36.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 31.2,
+      "choppinessIdx": 43.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 532.2000122070312,
+      "dailySma50": 639.58,
+      "dailySma200": 789.45,
+      "rsi50Target": 581.86,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "HUT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 83,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 44.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 21.6,
+      "choppinessIdx": 43,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 53.90999984741211,
+      "dailySma50": 63.35,
+      "dailySma200": 82.55,
+      "rsi50Target": 59.05,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "RTX",
+      "status": "IDLE",
+      "direction": null,
+      "score": 83,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 59.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.5,
+      "choppinessIdx": 38.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 205.1300048828125,
+      "dailySma50": 195.76,
+      "dailySma200": 195.3,
+      "rsi50Target": 200.42,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SQQQ",
+      "status": "IDLE",
+      "direction": null,
+      "score": 83,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 56.8,
+      "macdDirection": "rising",
+      "weeklyAdx": 21.8,
+      "choppinessIdx": 44.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 49.380001068115234,
+      "dailySma50": 41.86,
+      "dailySma200": 46.62,
+      "rsi50Target": 45.14,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "GDX",
+      "status": "IDLE",
+      "direction": null,
+      "score": 82,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 10.6,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 43.3,
+      "macdDirection": "falling",
+      "weeklyAdx": 12.7,
+      "choppinessIdx": 38.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 75.91000366210938,
+      "dailySma50": 81.84,
+      "dailySma200": 87.02,
+      "rsi50Target": 79.93,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "IBM",
+      "status": "IDLE",
+      "direction": null,
+      "score": 82,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 10.4,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 59.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 12.6,
+      "choppinessIdx": 35.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 270.75,
+      "dailySma50": 246.4,
+      "dailySma200": 245.1,
+      "rsi50Target": 257.03,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AAPL",
+      "status": "IDLE",
+      "direction": null,
+      "score": 80,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 11.9,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 36.3,
+      "macdDirection": "falling",
+      "weeklyAdx": 18.8,
+      "choppinessIdx": 47.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 332.6700134277344,
+      "dailySma50": 345.95,
+      "dailySma200": 309.3,
+      "rsi50Target": 346.94,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SMCI",
+      "status": "IDLE",
+      "direction": null,
+      "score": 80,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 3.5,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 35.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 18.5,
+      "choppinessIdx": 52.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 21.200000762939453,
+      "dailySma50": 29.93,
+      "dailySma200": 31.75,
+      "rsi50Target": 25.43,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AMZN",
+      "status": "IDLE",
+      "direction": null,
+      "score": 79,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 2.8,
+        "dailyChoppinessLow": 10.9,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 47.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 10.7,
+      "choppinessIdx": 47.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 253.27999877929688,
+      "dailySma50": 256.53,
+      "dailySma200": 248.85,
+      "rsi50Target": 256.17,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLRE",
+      "status": "IDLE",
+      "direction": null,
+      "score": 78,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 13.6,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 8.1,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 48.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.2,
+      "choppinessIdx": 49.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 43.540000915527344,
+      "dailySma50": 43.11,
+      "dailySma200": 43.58,
+      "rsi50Target": 43.65,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "COIN",
+      "status": "IDLE",
+      "direction": null,
+      "score": 77,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 35.5,
+      "macdDirection": "rising",
+      "weeklyAdx": 23.6,
+      "choppinessIdx": 57.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 94.69000244140625,
+      "dailySma50": 137.76,
+      "dailySma200": 167.68,
+      "rsi50Target": 113.75,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "MRK",
+      "status": "IDLE",
+      "direction": null,
+      "score": 77,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 8.3,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 43,
+      "macdDirection": "falling",
+      "weeklyAdx": 24.7,
+      "choppinessIdx": 49.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 138.99000549316406,
+      "dailySma50": 143.56,
+      "dailySma200": 130.72,
+      "rsi50Target": 142.08,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLP",
+      "status": "IDLE",
+      "direction": null,
+      "score": 77,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 15.7,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 4.2,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 42.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 32.3,
+      "choppinessIdx": 52.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 89.05000305175781,
+      "dailySma50": 89.09,
+      "dailySma200": 85.23,
+      "rsi50Target": 90.51,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "ABT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 16.9,
+        "weeklyAdxHealthyBand": 13.4,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 45.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 13.3,
+      "choppinessIdx": 59.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 103.66999816894531,
+      "dailySma50": 105.06,
+      "dailySma200": 100.84,
+      "rsi50Target": 105.37,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "B",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 19.7,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 39.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 14.9,
+      "choppinessIdx": 44.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 33.689998626708984,
+      "dailySma50": 37.87,
+      "dailySma200": 40.34,
+      "rsi50Target": 36.43,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "COST",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38.3,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.8,
+      "choppinessIdx": 41.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 1036.56005859375,
+      "dailySma50": 1039.11,
+      "dailySma200": 985.56,
+      "rsi50Target": 1068.1,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "CVNA",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 62,
+      "macdDirection": "rising",
+      "weeklyAdx": 16,
+      "choppinessIdx": 38.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 78.20999908447266,
+      "dailySma50": 67.8,
+      "dailySma200": 68.17,
+      "rsi50Target": 71.99,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "EEM",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 40.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 23.8,
+      "choppinessIdx": 39.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 56.459999084472656,
+      "dailySma50": 61.07,
+      "dailySma200": 63.68,
+      "rsi50Target": 59.07,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "EWJ",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 24.9,
+      "choppinessIdx": 40.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 86.36000061035156,
+      "dailySma50": 92.09,
+      "dailySma200": 91.89,
+      "rsi50Target": 89.74,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "PLTR",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 50.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 21.4,
+      "choppinessIdx": 39.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 175.88999938964844,
+      "dailySma50": 180.84,
+      "dailySma200": 157.05,
+      "rsi50Target": 175.7,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "UVXY",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 54.6,
+      "macdDirection": "rising",
+      "weeklyAdx": 20.6,
+      "choppinessIdx": 40.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 23.059999465942383,
+      "dailySma50": 19.53,
+      "dailySma200": 27.95,
+      "rsi50Target": 20.96,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "WMT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 40.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 27,
+      "choppinessIdx": 43.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 122.5999984741211,
+      "dailySma50": 122.72,
+      "dailySma200": 118.97,
+      "rsi50Target": 125.55,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLC",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 51.8,
+      "macdDirection": "falling",
+      "weeklyAdx": 17.3,
+      "choppinessIdx": 44.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 108.8499984741211,
+      "dailySma50": 107.5,
+      "dailySma200": 111.47,
+      "rsi50Target": 108.17,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLI",
+      "status": "IDLE",
+      "direction": null,
+      "score": 75,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 42.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 29.3,
+      "choppinessIdx": 39,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 162.14999389648438,
+      "dailySma50": 167.02,
+      "dailySma200": 172.65,
+      "rsi50Target": 166.31,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLU",
+      "status": "IDLE",
+      "direction": null,
+      "score": 74,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 18.5,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38.1,
+      "macdDirection": "falling",
+      "weeklyAdx": 14.6,
+      "choppinessIdx": 39.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 42.150001525878906,
+      "dailySma50": 42.91,
+      "dailySma200": 44.16,
+      "rsi50Target": 43.3,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AVGO",
+      "status": "IDLE",
+      "direction": null,
+      "score": 73,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 17.7,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 56.4,
+      "macdDirection": "rising",
+      "weeklyAdx": 14.4,
+      "choppinessIdx": 40.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 348.1199951171875,
+      "dailySma50": 334.46,
+      "dailySma200": 367.2,
+      "rsi50Target": 329.75,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "NKE",
+      "status": "IDLE",
+      "direction": null,
+      "score": 73,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 16.5,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 44,
+      "macdDirection": "rising",
+      "weeklyAdx": 37.6,
+      "choppinessIdx": 60.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 34.52000045776367,
+      "dailySma50": 36.5,
+      "dailySma200": 41.99,
+      "rsi50Target": 35.72,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "RIOT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 72,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 12.5,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 44.3,
+      "macdDirection": "falling",
+      "weeklyAdx": 18.2,
+      "choppinessIdx": 46.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 16.170000076293945,
+      "dailySma50": 16.42,
+      "dailySma200": 19.6,
+      "rsi50Target": 17.49,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "META",
+      "status": "IDLE",
+      "direction": null,
+      "score": 70,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 7.2,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 54.5,
+      "macdDirection": "rising",
+      "weeklyAdx": 11.8,
+      "choppinessIdx": 41.7,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 659.1400146484375,
+      "dailySma50": 653.12,
+      "dailySma200": 627.49,
+      "rsi50Target": 640.97,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "V",
+      "status": "IDLE",
+      "direction": null,
+      "score": 69,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 14.5,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 54.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 39.1,
+      "choppinessIdx": 44.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 428.69000244140625,
+      "dailySma50": 413.14,
+      "dailySma200": 357.32,
+      "rsi50Target": 423.38,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "ARM",
+      "status": "IDLE",
+      "direction": null,
+      "score": 68,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 0,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 3.3,
+        "historicalExtremes": 25,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 39.3,
+      "macdDirection": "rising",
+      "weeklyAdx": 23,
+      "choppinessIdx": 52.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 151.89999389648438,
+      "dailySma50": 202.2,
+      "dailySma200": 237.37,
+      "rsi50Target": 175.66,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SOXS",
+      "status": "IDLE",
+      "direction": null,
+      "score": 68,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 13,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 51,
+      "macdDirection": "rising",
+      "weeklyAdx": 13.3,
+      "choppinessIdx": 43.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 53.470001220703125,
+      "dailySma50": 49.78,
+      "dailySma200": 108.31,
+      "rsi50Target": 51.7,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "IWM",
+      "status": "IDLE",
+      "direction": null,
+      "score": 67,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 6.8,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 36.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 25.4,
+      "choppinessIdx": 50.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 260.9200134277344,
+      "dailySma50": 274.55,
+      "dailySma200": 280.07,
+      "rsi50Target": 271.55,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "TZA",
+      "status": "IDLE",
+      "direction": null,
+      "score": 67,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 6.6,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 63.3,
+      "macdDirection": "rising",
+      "weeklyAdx": 24.1,
+      "choppinessIdx": 50.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 55.56999969482422,
+      "dailySma50": 48.77,
+      "dailySma200": 48.4,
+      "rsi50Target": 49.91,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "GE",
+      "status": "IDLE",
+      "direction": null,
+      "score": 66,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 10.7,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 55,
+      "macdDirection": "falling",
+      "weeklyAdx": 12.7,
+      "choppinessIdx": 41.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 338.3999938964844,
+      "dailySma50": 319.16,
+      "dailySma200": 324.51,
+      "rsi50Target": 330.1,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "FXI",
+      "status": "IDLE",
+      "direction": null,
+      "score": 65,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 5.4,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 38.2,
+      "macdDirection": "rising",
+      "weeklyAdx": 15.3,
+      "choppinessIdx": 51.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 31.059999465942383,
+      "dailySma50": 32.82,
+      "dailySma200": 34.68,
+      "rsi50Target": 32,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "TSLA",
+      "status": "IDLE",
+      "direction": null,
+      "score": 65,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 10.4,
+        "dailyChoppinessLow": 15,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 44,
+      "macdDirection": "falling",
+      "weeklyAdx": 12.6,
+      "choppinessIdx": 42.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 362.57000732421875,
+      "dailySma50": 381.87,
+      "dailySma200": 379.61,
+      "rsi50Target": 379.74,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "NIO",
+      "status": "IDLE",
+      "direction": null,
+      "score": 64,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 15.2,
+        "dailyChoppinessLow": 9,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 50.8,
+      "macdDirection": "rising",
+      "weeklyAdx": 38.6,
+      "choppinessIdx": 49,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 2.759999990463257,
+      "dailySma50": 3.04,
+      "dailySma200": 4.59,
+      "rsi50Target": 2.74,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SBUX",
+      "status": "IDLE",
+      "direction": null,
+      "score": 64,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 11.7,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 11.9,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 44.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.1,
+      "choppinessIdx": 47.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 104.43000030517578,
+      "dailySma50": 103.55,
+      "dailySma200": 101.57,
+      "rsi50Target": 106.32,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "IYR",
+      "status": "IDLE",
+      "direction": null,
+      "score": 63,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 15.6,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 7.5,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 49.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 16.1,
+      "choppinessIdx": 50,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 100.69000244140625,
+      "dailySma50": 99.58,
+      "dailySma200": 100.87,
+      "rsi50Target": 100.8,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "ABBV",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 46.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 33.7,
+      "choppinessIdx": 56.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 286.5799865722656,
+      "dailySma50": 287.03,
+      "dailySma200": 247.22,
+      "rsi50Target": 288.96,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AMAT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 39.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 27.2,
+      "choppinessIdx": 59.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 297.2699890136719,
+      "dailySma50": 380.92,
+      "dailySma200": 444.47,
+      "rsi50Target": 339.69,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "EXPE",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 41.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.1,
+      "choppinessIdx": 55.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 240.74000549316406,
+      "dailySma50": 265.47,
+      "dailySma200": 261.4,
+      "rsi50Target": 255.16,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "KHC",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 44.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 17,
+      "choppinessIdx": 57.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 24.399999618530273,
+      "dailySma50": 24.39,
+      "dailySma200": 24.04,
+      "rsi50Target": 24.99,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "LRCX",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 37,
+      "macdDirection": "falling",
+      "weeklyAdx": 28.4,
+      "choppinessIdx": 55.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 174.49000549316406,
+      "dailySma50": 233.92,
+      "dailySma200": 280.08,
+      "rsi50Target": 205.09,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "SCHW",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 45.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 21.1,
+      "choppinessIdx": 63.5,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 91.04000091552734,
+      "dailySma50": 92.48,
+      "dailySma200": 96.42,
+      "rsi50Target": 92.38,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLV",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 41.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 33.3,
+      "choppinessIdx": 61.8,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 178.39999389648438,
+      "dailySma50": 180.67,
+      "dailySma200": 162.77,
+      "rsi50Target": 182.13,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLY",
+      "status": "IDLE",
+      "direction": null,
+      "score": 60,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 7.7,
+        "historicalExtremes": 0,
+        "meanReversionActive": 12
+      },
+      "weeklyTrend": "up",
+      "rsi": 43.9,
+      "macdDirection": "falling",
+      "weeklyAdx": 16.5,
+      "choppinessIdx": 49.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 115.43000030517578,
+      "dailySma50": 116.44,
+      "dailySma200": 115.44,
+      "rsi50Target": 117.39,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "F",
+      "status": "IDLE",
+      "direction": null,
+      "score": 59,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 19.3,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 45.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 15.6,
+      "choppinessIdx": 57.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 11.579999923706055,
+      "dailySma50": 11.98,
+      "dailySma200": 13.05,
+      "rsi50Target": 11.85,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "KOLD",
+      "status": "IDLE",
+      "direction": null,
+      "score": 57,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 7.9,
+        "dailyChoppinessLow": 8.9,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 43.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 12,
+      "choppinessIdx": 49.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 25.030000686645508,
+      "dailySma50": 28.3,
+      "dailySma200": 26.18,
+      "rsi50Target": 27.6,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AXP",
+      "status": "IDLE",
+      "direction": null,
+      "score": 55,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 14.8,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 37,
+      "macdDirection": "falling",
+      "weeklyAdx": 13.7,
+      "choppinessIdx": 56.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 300.1099853515625,
+      "dailySma50": 314.5,
+      "dailySma200": 320.98,
+      "rsi50Target": 311.64,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "HON",
+      "status": "IDLE",
+      "direction": null,
+      "score": 54,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 18.9,
+        "weeklyAdxHealthyBand": 13.9,
+        "dailyChoppinessLow": 1.3,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 47.5,
+      "macdDirection": "falling",
+      "weeklyAdx": 13.5,
+      "choppinessIdx": 54.2,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 224.1699981689453,
+      "dailySma50": 221,
+      "dailySma200": 228.03,
+      "rsi50Target": 226.36,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "ORCL",
+      "status": "IDLE",
+      "direction": null,
+      "score": 53,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 2.2,
+        "weeklyAdxHealthyBand": 10.7,
+        "dailyChoppinessLow": 3.6,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 39.1,
+      "macdDirection": "rising",
+      "weeklyAdx": 12.7,
+      "choppinessIdx": 52.6,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 98.5999984741211,
+      "dailySma50": 120.47,
+      "dailySma200": 149.46,
+      "rsi50Target": 108.91,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "RIVN",
+      "status": "IDLE",
+      "direction": null,
+      "score": 51,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 2.7,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 8.3,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 48.3,
+      "macdDirection": "rising",
+      "weeklyAdx": 17,
+      "choppinessIdx": 55.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 11.920000076293945,
+      "dailySma50": 12.5,
+      "dailySma200": 14.99,
+      "rsi50Target": 12.08,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "TGT",
+      "status": "IDLE",
+      "direction": null,
+      "score": 51,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 9.9,
+        "weeklyAdxHealthyBand": 13.8,
+        "dailyChoppinessLow": 7.6,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 43.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 39.7,
+      "choppinessIdx": 49.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 162.8699951171875,
+      "dailySma50": 161.22,
+      "dailySma200": 142.31,
+      "rsi50Target": 167.21,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "UNG",
+      "status": "IDLE",
+      "direction": null,
+      "score": 51,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 1,
+        "dailyChoppinessLow": 14.4,
+        "historicalExtremes": 0,
+        "meanReversionActive": 16
+      },
+      "weeklyTrend": "down",
+      "rsi": 59,
+      "macdDirection": "rising",
+      "weeklyAdx": 10.3,
+      "choppinessIdx": 45.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 11,
+      "dailySma50": 10.18,
+      "dailySma200": 10.8,
+      "rsi50Target": 10.28,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XHB",
+      "status": "IDLE",
+      "direction": null,
+      "score": 51,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 11.1,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 43.4,
+      "macdDirection": "falling",
+      "weeklyAdx": 16.1,
+      "choppinessIdx": 64.9,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 98.25,
+      "dailySma50": 99.82,
+      "dailySma200": 103.16,
+      "rsi50Target": 101.14,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "PG",
+      "status": "IDLE",
+      "direction": null,
+      "score": 50,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 5.7,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 4.4,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 55.7,
+      "macdDirection": "falling",
+      "weeklyAdx": 30.8,
+      "choppinessIdx": 52.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 172.72000122070312,
+      "dailySma50": 165.04,
+      "dailySma200": 151.21,
+      "rsi50Target": 170.88,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "LCID",
+      "status": "IDLE",
+      "direction": null,
+      "score": 48,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 7.5,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 47,
+      "macdDirection": "rising",
+      "weeklyAdx": 44.3,
+      "choppinessIdx": 56,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 2.759999990463257,
+      "dailySma50": 3.13,
+      "dailySma200": 5.74,
+      "rsi50Target": 2.88,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "PFE",
+      "status": "IDLE",
+      "direction": null,
+      "score": 48,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 10.9,
+        "weeklyAdxHealthyBand": 17.2,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "down",
+      "rsi": 42.2,
+      "macdDirection": "falling",
+      "weeklyAdx": 37.1,
+      "choppinessIdx": 55.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 27.959999084472656,
+      "dailySma50": 28.91,
+      "dailySma200": 27.11,
+      "rsi50Target": 28.53,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "HD",
+      "status": "IDLE",
+      "direction": null,
+      "score": 47,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 7.1,
+        "weeklyAdxHealthyBand": 20,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 44.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 16.5,
+      "choppinessIdx": 58.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 339.6300048828125,
+      "dailySma50": 331.96,
+      "dailySma200": 329.35,
+      "rsi50Target": 345.1,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "LLY",
+      "status": "IDLE",
+      "direction": null,
+      "score": 43,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 3.2,
+        "dailyChoppinessLow": 0,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 46.6,
+      "macdDirection": "falling",
+      "weeklyAdx": 47.6,
+      "choppinessIdx": 64.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 1363.3499755859375,
+      "dailySma50": 1337.6,
+      "dailySma200": 1144.94,
+      "rsi50Target": 1379.41,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "BOIL",
+      "status": "IDLE",
+      "direction": null,
+      "score": 39,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 20,
+        "weeklyAdxHealthyBand": 0,
+        "dailyChoppinessLow": 7,
+        "historicalExtremes": 0,
+        "meanReversionActive": 12
+      },
+      "weeklyTrend": "down",
+      "rsi": 53.2,
+      "macdDirection": "rising",
+      "weeklyAdx": 6.7,
+      "choppinessIdx": 50.3,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 19.459999084472656,
+      "dailySma50": 18.83,
+      "dailySma200": 24.08,
+      "rsi50Target": 18.64,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "AAL",
+      "status": "IDLE",
+      "direction": null,
+      "score": 38,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 0.5,
+        "weeklyAdxHealthyBand": 14.7,
+        "dailyChoppinessLow": 2.8,
+        "historicalExtremes": 0,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "choppy",
+      "rsi": 51.6,
+      "macdDirection": "rising",
+      "weeklyAdx": 13.7,
+      "choppinessIdx": 53.1,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 12.720000267028809,
+      "dailySma50": 12.67,
+      "dailySma200": 13.33,
+      "rsi50Target": 12.57,
+      "note": null,
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "ROKU",
+      "error": "Insufficient data (1 daily, 1 weekly)"
     }
   ]
 }
