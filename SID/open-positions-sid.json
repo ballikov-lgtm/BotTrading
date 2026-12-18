@@ -24,5 +24,29 @@
     "entry_fill_qty": 1,
     "manual_watch": false,
     "manual_watch_reason": null
+  },
+  {
+    "id": "d4f4400a-e429-45ca-ab71-fb1c35e976fb",
+    "symbol": "XLE",
+    "side": "long",
+    "entry": 59.9,
+    "stopLoss": 56,
+    "shares": 17,
+    "shares_total": 17,
+    "shares_remaining": 17,
+    "orig_stop": 56,
+    "tp1_hit": false,
+    "totalUsd": 1018.3,
+    "riskUsd": 66.22,
+    "signalDate": "2026-12-15",
+    "openDate": "2026-12-18",
+    "openTime": "19:10:14",
+    "mode": "paper",
+    "strategy": "SID v2.6.1",
+    "brokerStopOrderId": null,
+    "clientOrderIdPrefix": "SID-XLE-20261215-long",
+    "entry_source": "alpaca_fill",
+    "signal_entry": 59.89500045776367,
+    "entry_fill_qty": 17
   }
 ]
