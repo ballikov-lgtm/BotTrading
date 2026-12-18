@@ -1,5 +1,12 @@
 [
   {
+    "timestamp": "2026-12-18T17:01:45.696Z",
+    "kind": "tp1_close_fail",
+    "symbol": "CAT",
+    "error": "Partial qty 1 >= total 1 — use closePosition() for full closes",
+    "reprotected": true
+  },
+  {
     "timestamp": "2026-12-17T22:25:28.786Z",
     "symbol": "XOM",
     "signal": null,
@@ -2991,12 +2998,6 @@
   {
     "timestamp": "2026-12-17T00:32:53.181Z",
     "symbol": "KHC",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
-  },
-  {
-    "timestamp": "2026-12-17T00:32:52.751Z",
-    "symbol": "JPM",
     "signal": null,
     "reason": "No RSI/MACD entry alignment"
   }
