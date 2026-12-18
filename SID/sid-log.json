@@ -1,5 +1,12 @@
 [
   {
+    "timestamp": "2026-12-18T17:45:17.597Z",
+    "kind": "tp1_close_fail",
+    "symbol": "CAT",
+    "error": "Partial qty 1 >= total 1 — use closePosition() for full closes",
+    "reprotected": true
+  },
+  {
     "timestamp": "2026-12-18T17:32:17.934Z",
     "kind": "tp1_close_fail",
     "symbol": "CAT",
@@ -2994,12 +3001,6 @@
   {
     "timestamp": "2026-12-17T00:32:54.533Z",
     "symbol": "LLY",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
-  },
-  {
-    "timestamp": "2026-12-17T00:32:54.000Z",
-    "symbol": "LCID",
     "signal": null,
     "reason": "No RSI/MACD entry alignment"
   }
