@@ -1,5 +1,5 @@
 /**
- * SID — Railway CRON runner (v2.6.1)
+ * SID — Railway CRON runner (v2.6.2)
  * ==================================
  *
  * ONE CYCLE, THEN EXIT. There is deliberately NO setInterval here: this service
@@ -155,8 +155,13 @@ import { setTimeout as sleepMs } from 'node:timers/promises';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.join(__dirname, '..');
 
-/** Ships with bot-sid.js — keep in lockstep with BOT_VERSION. */
-export const RUNNER_VERSION = 'v2.6.1';
+/**
+ * Ships with bot-sid.js — keep in lockstep with BOT_VERSION (both suites assert
+ * RUNNER_VERSION === BOT_VERSION). v2.6.2 changes NOTHING in this file: the fix is
+ * entirely in bot-sid.js's TP1 quantity handling. The bump exists so a deployed
+ * Railway cycle can be identified by version at a glance.
+ */
+export const RUNNER_VERSION = 'v2.6.2';
 
 // ── Configuration (NO credential values, NO literal fallbacks) ───────────────
 

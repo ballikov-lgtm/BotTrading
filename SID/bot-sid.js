@@ -133,7 +133,8 @@ const AUTO_APPROVED_TICKERS = new Set([
 
 // ── Bot identity ──────────────────────────────────────────────────────────────
 const BOT_NAME    = 'SID';
-const BOT_VERSION = 'v2.6.1'; // V2.6.1 CLOSE-WINDOW ENTRY EXECUTION (scheduling + risk-overlay ONLY - not one strategy rule moved). THE MEASURED MISS: replaying this file's own detectEntrySignal over MCD's real bars returns LONG on the 2026-10-05 bar AND again on the 2026-10-08 bar, and on BOTH days every sid.yml run landed after the 20:00 UTC close (05 Oct 21:34 / 22:53 / 00:17; 08 Oct 20:01 / 21:27 / 23:31) where alpaca-executor refuses every order - so no entry was possible regardless of signal. Across the 25 trading days to 2026-10-23, SEVEN (28%) had ZERO runs inside market hours. THE DEEPER POINT: an entry here is DEFINED as `entry = close` (detectEntrySignal's trigger branch), so every mid-session run judges an UNFINISHED daily bar - measured on three real SID entries the booked 'close' was 0.48% / 0.49% / 0.03% off the official close, and on a trade with a ~2.7% stop distance half a percent is ~18% of the risk unit. FIX (in the RUNNER's timing, never in the strategy): the Railway cycle derives a CLOSE WINDOW from Alpaca /v2/clock's next_close for the CURRENT session (never a hardcoded hour, so the November DST switch and the half-day sessions are the broker's problem, and the -04:00/-05:00 offset is ASSERTED exactly as etMinutesOfDay does it - a future 'Z' makes the window unreadable rather than silently reading UTC digits as ET). A cycle that starts inside the window (SID_CLOSE_WINDOW_MIN, default 20m) WAITS to T-minus SID_ENTRY_SUBMIT_OFFSET_MIN (default 3m), RE-READS the clock, and only then runs the bot with the entry scan enabled, so the bar evaluated is effectively the closing bar; every other cycle runs SID_EXITS_ONLY=true (position management, no 112-ticker scan). The wait is bounded three ways (window, SID_MAX_ENTRY_WAIT_MIN, and minutesToClose-1 so it can never sleep past the bell), sleeps at most ONCE, and ABANDONS entries if the market closed/halted/went unreadable while it slept - never fires into a shut market. EXITS ARE UNTOUCHED (they ripen intraday and v2.6.0's queue-for-open already covers out-of-hours), and ENTRIES ARE STILL NEVER QUEUED for the next open. The cron tick that would fire during the wait is SKIPPED by Railway's overlap rule - harmless, because the waiting cycle does exit management itself when it wakes, still in-hours, and the resting broker stop protects throughout. TWO ENTRY-SUPPRESSION FIXES SHIP WITH IT (same theme - entries being silently lost). FIX A, a proven live bug: countTodayTrades() counted EVERY trades-sid.csv row dated today, exits included, and it feeds the maxPerDay gate - so with the then-default maxPerDay=1 a single close consumed the whole day's entry allowance and run() returned before the scan. On 2026-10-08 (GHA run 37836390871) the bot booked HON's stop-out at 20:02:09 and one second later printed `Daily entry limit reached (1)` and quit, blocked by the row it had just written itself; all three of that day's runs were blocked and MCD's LONG was never evaluated. 17 trading days in the committed CSV carry an exit row with no entry row. Now countTodayEntries() counts ENTRY rows only, using a POSITIVE test on the Side column (exactly 'long' or 'short') rather than a blacklist of exit suffixes, so a future exit kind cannot silently re-break it - verified against every appendTrade call site (entries write a bare side; exits write -extclose / -tp1 / -tp2 / -exit / -manualclose). FIX B, Alan's explicit decision, verbatim: "max 5 concurrent trades at any one time. This rule does not affect how many trades can be opened the same day." So THE ONLY POSITION LIMIT IS 5 CONCURRENT: CONFIG.maxPerDay now defaults to 0 = UNLIMITED (an unset or 0 SID_MAX_PER_DAY can never block an entry; set it to an integer for an optional manual throttle, which sid.yml and RAILWAY-DEPLOY.md still pass through), and the entry loop's budget is the FREE SLOTS (maxOpenPositions - openNow), so the concurrent cap is un-exceedable by construction rather than by luck - the pre-v2.6.1 loop drove off the raw maxPerDay, which was only safe because its default was 1. Because free slots are recomputed every run, a day on which positions CLOSE allows further entries that same day. Both live limits are RISK OVERLAYS, not strategy rules: the validated 280-trade / 73.9% WR / PF 3.19 backtest has NO per-day and NO concurrent cap and takes every signal, so the old 1/day default was an undocumented EXTRA divergence on top of the concurrent cap, and removing it moves live CLOSER to the validated behaviour. maxOpenPositions stays 5 deliberately - it bounds exposure to 5 simultaneous stop-losses if a global event moves everything at once. ACTION FOR DEPLOY: if the SID_MAX_PER_DAY GitHub secret / Railway variable is set to 1, DELETE it, or the old cap still applies in the cloud regardless of this default. Also fixed: a dry-push cycle used to log `pushed=N` for files it never sent; it now reports them as skipped. (paper trading, 2026-10-24)
+const BOT_VERSION = 'v2.6.2'; // V2.6.2 TP1 ON A POSITION TOO SMALL TO HALVE (exit plumbing ONLY - the 50% TP1 portion, the RSI-50 trigger and every other canon rule are byte-for-byte unchanged). THE LIVE BUG: CAT, 1 share, entry $548.38, opened 2026-11-23, +$22.73 at the time of the fix. Its RSI(14) reached 50 on 2026-12-18 and the TP1 partial then failed on EVERY cycle - `{"kind":"tp1_close_fail","symbol":"CAT","error":"Partial qty 1 >= total 1 - use closePosition() for full closes","reprotected":true}` at 17:01, 17:15, 17:32 and 17:45 UTC - because Branch A computed `Math.max(1, Math.floor(1 * 0.50))` = `Math.max(1, 0)` = 1, i.e. the WHOLE position, which alpaca-executor.closePartial correctly refuses (:343). TP1 could therefore NEVER fire on a 1-share position. Two consequences and the second is the one that costs money: (1) churn - each failure cancelled the resting stop and re-placed it (8 cancel/replace orders on 18 Dec alone, alternating `-stop-<ts>` and `-restop-<ts>`, the latter invisible to findOpenOrder's `-stop(-\d+)?$`), leaving a brief naked gap each time; (2) THE STOP NEVER MIGRATED TO BREAK-EVEN - CAT's stop sat at the ORIGINAL $508 against a $548.38 entry, so the entire gain was unprotected and a retrace would have booked a ~$40 loss on a trade that had already earned its break-even. The position was NOT over-risked - 1 share risks ~$40 of a $105 budget - it was UNDER-sized, bound by the 10% position cap ($1,057 / $548 = 1 share), and a minimum share count was explicitly REJECTED (2 shares of a ~$1,000 name is ~19% of a $10.5K account, nearly double the cap), so calcPositionSize and the 10% cap are untouched. ALAN'S DECISION, implemented exactly: when TP1 cannot halve a position, DO NOT SELL ANYTHING - move the stop to break-even and let the position run to TP2. TP1 does two jobs, bank half and de-risk; with one share you cannot do the first but you can absolutely do the second. HOW: one shared helper tp1SplitFor() now answers "how many shares does TP1 sell?" for all four call sites that used to round it three different ways (the short runner-stop sizing and the short TP1 OCO both floored to 0, which would have submitted a zero-qty order; Branch A's Math.max(1,...) produced the whole position; run()'s v2.2 fill detection floored to 0 with a tolerance of 1, so a 1-share delta would have been misread as a TP1 fill). A quantity is USABLE only when it is >= 1 AND strictly < shares_total. When it is not, skipTp1MigrateToBreakEven() sells nothing, cancels the resting stop by its TRACKED id (robust to -restop), sweeps the symbol, waits for the shares to release and places a break-even stop on the FULL size using the SAME breakEvenStopPrice() convention the normal TP1 path uses (long entry+1c / short entry-1c, now extracted verbatim rather than duplicated); it is idempotent (a stop already resting at BE for the full size is adopted, not re-placed) and on a placement failure it re-protects at the ORIGINAL stop, alerts ONCE and retries next cycle rather than leaving the position naked. BOOKS NOTHING AND SELLS NOTHING: shares_remaining stays at the full size, tp1_shares/tp1_pnl are 0, pnl_source is 'none' and NO trades-sid.csv row is written because there was no fill. tp1_hit IS set - deliberately, because it is the Branch A/Branch B router and leaving it false would trap the position in Branch A forever, able to exit only on a stop and never via the TP2 SMA50/200 path - and every consumer was audited against a zero-value leg: deriveLedger and recordExternalClose now skip the leg explicitly, Branch B's combined pnl_source follows TP2 alone (a phantom leg must not downgrade a real fill to 'estimate'), maintainV2_2BrokerOrders expects exactly the BE stop we just placed so there is no churn, and the v2.2 fill detection is gated off. `tp1_skipped_unhalvable:true` + `tp1_reason:'rsi50_unhalvable'` are the single-fire guard AND the provenance, so a human reading the record later can see TP1 was SKIPPED rather than taken. A v2.2 SHORT in this state is now let through Branch A for the de-risk only (it never had a resting TP1 OCO to fill), which is the one routing change; every halvable position behaves byte-for-byte as in v2.6.1 (2 shares still sells 1, which is the boundary case). (paper trading, 2026-12-20)
+// V2.6.1 CLOSE-WINDOW ENTRY EXECUTION (scheduling + risk-overlay ONLY - not one strategy rule moved). THE MEASURED MISS: replaying this file's own detectEntrySignal over MCD's real bars returns LONG on the 2026-10-05 bar AND again on the 2026-10-08 bar, and on BOTH days every sid.yml run landed after the 20:00 UTC close (05 Oct 21:34 / 22:53 / 00:17; 08 Oct 20:01 / 21:27 / 23:31) where alpaca-executor refuses every order - so no entry was possible regardless of signal. Across the 25 trading days to 2026-10-23, SEVEN (28%) had ZERO runs inside market hours. THE DEEPER POINT: an entry here is DEFINED as `entry = close` (detectEntrySignal's trigger branch), so every mid-session run judges an UNFINISHED daily bar - measured on three real SID entries the booked 'close' was 0.48% / 0.49% / 0.03% off the official close, and on a trade with a ~2.7% stop distance half a percent is ~18% of the risk unit. FIX (in the RUNNER's timing, never in the strategy): the Railway cycle derives a CLOSE WINDOW from Alpaca /v2/clock's next_close for the CURRENT session (never a hardcoded hour, so the November DST switch and the half-day sessions are the broker's problem, and the -04:00/-05:00 offset is ASSERTED exactly as etMinutesOfDay does it - a future 'Z' makes the window unreadable rather than silently reading UTC digits as ET). A cycle that starts inside the window (SID_CLOSE_WINDOW_MIN, default 20m) WAITS to T-minus SID_ENTRY_SUBMIT_OFFSET_MIN (default 3m), RE-READS the clock, and only then runs the bot with the entry scan enabled, so the bar evaluated is effectively the closing bar; every other cycle runs SID_EXITS_ONLY=true (position management, no 112-ticker scan). The wait is bounded three ways (window, SID_MAX_ENTRY_WAIT_MIN, and minutesToClose-1 so it can never sleep past the bell), sleeps at most ONCE, and ABANDONS entries if the market closed/halted/went unreadable while it slept - never fires into a shut market. EXITS ARE UNTOUCHED (they ripen intraday and v2.6.0's queue-for-open already covers out-of-hours), and ENTRIES ARE STILL NEVER QUEUED for the next open. The cron tick that would fire during the wait is SKIPPED by Railway's overlap rule - harmless, because the waiting cycle does exit management itself when it wakes, still in-hours, and the resting broker stop protects throughout. TWO ENTRY-SUPPRESSION FIXES SHIP WITH IT (same theme - entries being silently lost). FIX A, a proven live bug: countTodayTrades() counted EVERY trades-sid.csv row dated today, exits included, and it feeds the maxPerDay gate - so with the then-default maxPerDay=1 a single close consumed the whole day's entry allowance and run() returned before the scan. On 2026-10-08 (GHA run 37836390871) the bot booked HON's stop-out at 20:02:09 and one second later printed `Daily entry limit reached (1)` and quit, blocked by the row it had just written itself; all three of that day's runs were blocked and MCD's LONG was never evaluated. 17 trading days in the committed CSV carry an exit row with no entry row. Now countTodayEntries() counts ENTRY rows only, using a POSITIVE test on the Side column (exactly 'long' or 'short') rather than a blacklist of exit suffixes, so a future exit kind cannot silently re-break it - verified against every appendTrade call site (entries write a bare side; exits write -extclose / -tp1 / -tp2 / -exit / -manualclose). FIX B, Alan's explicit decision, verbatim: "max 5 concurrent trades at any one time. This rule does not affect how many trades can be opened the same day." So THE ONLY POSITION LIMIT IS 5 CONCURRENT: CONFIG.maxPerDay now defaults to 0 = UNLIMITED (an unset or 0 SID_MAX_PER_DAY can never block an entry; set it to an integer for an optional manual throttle, which sid.yml and RAILWAY-DEPLOY.md still pass through), and the entry loop's budget is the FREE SLOTS (maxOpenPositions - openNow), so the concurrent cap is un-exceedable by construction rather than by luck - the pre-v2.6.1 loop drove off the raw maxPerDay, which was only safe because its default was 1. Because free slots are recomputed every run, a day on which positions CLOSE allows further entries that same day. Both live limits are RISK OVERLAYS, not strategy rules: the validated 280-trade / 73.9% WR / PF 3.19 backtest has NO per-day and NO concurrent cap and takes every signal, so the old 1/day default was an undocumented EXTRA divergence on top of the concurrent cap, and removing it moves live CLOSER to the validated behaviour. maxOpenPositions stays 5 deliberately - it bounds exposure to 5 simultaneous stop-losses if a global event moves everything at once. ACTION FOR DEPLOY: if the SID_MAX_PER_DAY GitHub secret / Railway variable is set to 1, DELETE it, or the old cap still applies in the cloud regardless of this default. Also fixed: a dry-push cycle used to log `pushed=N` for files it never sent; it now reports them as skipped. (paper trading, 2026-10-24)
 // V2.6.0 QUEUE-FOR-OPEN EXITS + RAILWAY CRON RUNNER (execution plumbing + scheduling ONLY, NOT a signal-logic change). THE LIVE FAILURE: on 2026-09-09 IBM's TP2 (SMA50 touch) ripened in the last ~35 minutes of the session; the next bot run landed 21:06 UTC, an hour after the close, correctly swept the resting stop, then hit `Market closed - refusing to submit close for IBM` (alpaca-executor.js :520), re-protected the runner and gave up until the next run. Alan then did it by hand: cancel the stop, queue a market sell, filled at the next open (2 @ $238.39). With GHA crons landing ~3h late (14:35 -> ~18:15, 18:35 -> ~21:10 UTC) an exit that ripens late in the session can slip for DAYS - and ON-TIME crons would ALSO have missed this one, because the touch came after the last in-hours run. Hence both halves. (1) QUEUE-FOR-OPEN EXITS: when an exit triggers (TP1 partial, TP2, the daily-poll stop, or the v2.0 RSI-50 fallback) and the market is CLOSED, the bot now sweeps every resting order on the symbol (cancelAllOpenOrders + waitForNoOpenOrders - the shares cannot be freed otherwise) and submits the exit as a MARKET order the BROKER executes at the next open, recording a `pending_exit` block (order id, reason, shares, queued timestamp, trigger data) that is the single-fire guard: checkPositions SKIPS a position while one is pending, so a second order can never be queued and a queued TP1 cannot re-fire (tp1_hit only flips when the fill is BOOKED). Every later run reconciles `pending_exit` BEFORE syncPositions (load-bearing ordering - otherwise an overnight fill would be booked twice, once as an 'external' close): filled -> booked through the real-fill path at the price WEIGHTED from the per-fill activity rows (the v2.5.0 6dp-rounding pitfall), pending_exit cleared, and for a TP1 partial the break-even stop restored on the remainder; still open/accepted -> left strictly alone; cancelled/rejected/expired -> cleared, IMMEDIATELY re-protected with a stop, loud alarm. A rejected submission falls back to exactly the pre-v2.6.0 behaviour (re-protect, alert, retry) so a position is never both unprotected and unqueued. VERIFIED AGAINST THE ALPACA DOCS (2026-10-24): tif 'opg' is REJECTED between 09:28 and 19:00 ET and queued to the following day's opening auction after 19:00 - and 21:06 UTC is 17:06 ET, squarely in that dead zone - so queuedExitTif() picks 'opg' where Alpaca accepts it and a plain queued 'day' market order (documented: submitted after 16:00 ET it is 'queued up for release the next trading day') in between, alternating on retry; ET is read from the BROKER clock's own -04:00/-05:00 timestamp, never a hardcoded timezone, so DST is the broker's problem. DOCUMENTED TRADE-OFF: between the sweep and the open the position has NO resting stop, because a stop holds the shares and would block the queued exit; the exposure is the overnight gap on a position we are exiting anyway, and a market-on-open fill is equivalent-or-better than a stop triggering at that same open. ENTRIES ARE NEVER QUEUED - the two entry refusals (:202/:278) are untouched, because a stale entry signal must be re-evaluated against a fresh bar. (2) RAILWAY CRON RUNNER (SID/railway-sid-runner.js): one-shot (pull state from main via the GitHub Contents API -> run the bot once -> push changed state back SHA-aware with a re-pull-and-retry on conflict -> exit), driven by a Railway Cron Schedule rather than an always-on loop, gated on Alpaca's /v2/clock so the cheap out-of-hours cycle (SID_EXITS_ONLY) still reconciles and queues exits without a 112-ticker Yahoo scan. Runs ALONGSIDE the existing GHA crons in Phase 1 - they are NOT disabled in this release. CONCURRENCY IS MADE SAFE AT THE BROKER, not just in local state: every queued exit carries a DETERMINISTIC client_order_id (SID-<SYM>-<tag>-<YYYYMMDD>[-a<attempt>]), so a concurrent second submission is rejected by Alpaca as a duplicate instead of double-selling. (3) The weekend guard no longer returns BEFORE checkPositions - positions are managed at the weekend (a Friday-evening exit is queued for Monday's open; Friday 19:30 ET is Saturday UTC) while the ENTRY SCAN stays blocked, which is all that guard ever protected against. NO canon rule change: RSI 30/70, RSI(3), MACD alignment, the weekly gates, the 45/55 no-go zones, the RSI-50 TP1 trigger, TP2 SMA50/200/BE/timeout, the 14-day earnings blackout, the AUTO/HUMAN tiers and the 50% TP1 portion are byte-for-byte unchanged. Reverts: SID_QUEUE_EXITS_FOR_OPEN=false / SID_WEEKEND_EXIT_QUEUE=false. (paper trading, 2026-10-24)
 // V2.5.0 P&L BOOKING FIXES (accounting + execution plumbing, NOT a signal-logic change): the dashboard was reporting the WRONG profit because three independent booking bugs corrupted the stored records. Verified against the real Alpaca paper account on 2026-10-18 (read-only GETs): broker equity +$543.43, our ledger +$512.02. (1) EXTERNAL FULL CLOSE DROPPED A BOT-BOOKED TP1 LEG — recordExternalClose set total_pnl to the closed leg ALONE, while deriveLedger only counts an open position's tp1_pnl WHILE IT IS OPEN; so the instant a runner closed externally, a TP1 half banked by Branch A fell out of the books (IBM lost +$40.76 -> booked +$42.52 vs truth +$82.88; HON lost +$20.58 -> booked -$0.09 vs truth +$19.83). The bot's own TP2 path never had this bug (it already summed tp1_pnl + tp2Pnl). FIX: a full close now carries the TP1 leg into total_pnl, guarded by the new shared tp1LegAlreadyInClosedRecords() so the PYPL pattern — where the TP1 leg was itself written as a separate closed PARTIAL record (is_full_close:false, same id) — can never be counted twice. (2) THE SAME PREDICATE FIXES THE MIRROR DOUBLE-COUNT queued in v2.4.3: deriveLedger was adding a still-open position's tp1_pnl ON TOP of the closed partial record written for that same leg by the broker-OCO path. Both directions land together, each with its own regression witness. (3) STOP EXITS BOOKED THE STOP LEVEL, NOT THE REAL FILL — the daily-poll stop path submits a MARKET close but never overwrote exitPrice with filledAvgPrice, leaving pnl_source:'estimate' (HD booked 3sh @ $304.00 = -$24.96; the real fill was $303.346667 = -$27.01). v2.4.1 had fixed this for TP1/TP2 only; the stop path and the v2.0 RSI-50 fallback path now mirror the identical pollOrderFill/override shape, so NO close path leaves 'estimate' when a real fill exists. (4) ENTRY PRICE WAS THE SIGNAL CLOSE, NOT THE ENTRY FILL — run() stored signal.entry (the bar the rules fired on) for a MARKET order, so every share of entry error multiplied across the whole position and through BOTH exit legs (HON 204.22 vs real 204.44; IBM 217.13 vs 217.23; HD 312.32 vs 312.35; RIOT 19.65 vs 19.665526). approve-trade.js already polled the fill correctly — the main path now mirrors it, storing filledAvgPrice plus entry_source/signal_entry provenance. Share math, the stop level and riskUsd are deliberately NOT recomputed (the order is already submitted and the broker stop already rests at signal.stopLoss). NO canon rule change (RSI 30/70, RSI(3), MACD alignment, weekly gates, the RSI-50 TP1 trigger, TP2 SMA50/200/BE/timeout, the 14-day earnings blackout, AUTO/HUMAN tiers and entry/arm/scan are byte-for-byte unchanged) — this is accounting and execution plumbing only. Ships with the v2.4.3 work (external-close fill-consumption guard, reconcile skipping open positions, the per-run Alpaca snapshot write + sid.yml staging, dashboard stale-snapshot flag) re-badged into this release, and a one-off idempotent record correction (SID/scripts/fix-pnl-booking-2026-10-18.js) that ties the books to the broker: corrected records sum +$543.94, less $0.51 of real TAF/CAT/REG fee activities = +$543.43 = Alpaca equity EXACTLY. (paper trading, 2026-10-18)
 // V2.4.3 ACCOUNTING/DISPLAY FIXES (NOT a signal-logic change): (1) DOUBLE-COUNT FIX — recordExternalClose re-scanned ALL of Alpaca's filled exit orders on every external close, so a SECOND external close on the same symbol walked back and re-used fills the FIRST close had already booked. PROVEN on the PYPL short (17sh, entry $60.675): leg 1 banked 9sh @ $52.40 = +$74.47 (correct); leg 2's real fills were 6 @ $56.66 + 2 @ $56.71 (avg $56.6725 → true +$32.02) but the bot booked $57.58 at "exit $53.4775", which decodes EXACTLY as (2 x 56.71 + 6 x 52.40) / 8 — two shares at the correct new price then SIX back-filled at leg 1's already-consumed $52.40. FIX: a consumed-fill ledger (consumedExitFillQty) subtracts, per broker order id, every quantity already stamped into a prior closed record's exit_fills (plus the bot's own TP1 partial-close order, now stamped as tp1_close_order_id) before pricing the new close — mirroring reconcile-account.js's allocateFillsFIFO lot-consumption model rather than inventing a second one. When the surviving fills cover FEWER shares than the close, the record is stamped pnl_source:'estimate' + exit_fill_shortfall instead of silently extrapolating a full-coverage 'alpaca_fill'. (2) STALE-SNAPSHOT FIX — alpaca-account-sid.json (the dashboard's LIVE net-P&L headline) had only ONE writer: reconcile-account.js under an explicit --write. The bot never wrote it, so the dashboard rendered a FROZEN 2026-07-17 equity for 7 weeks. The bot now writes the snapshot every run from its existing preflight account read (equity/startingEquity/netPnl/source/mode/asOf), mode-segregated (paper → alpaca-account-sid.json, live → alpaca-account-<mode>-sid.json) so a paper run can never overwrite a live snapshot; sid.yml now stages the file so the refresh actually reaches the dashboard; and sid-dashboard.js flags a snapshot older than SNAPSHOT_STALE_DAYS (2) as STALE instead of presenting it as current. NO canon rule change (RSI 30/70, MACD alignment, RSI-50 TP1 trigger, TP2 SMA50/200/BE/timeout, share math, entry/arm/scan and the v2.2.5/2.2.6/v2.4.2 cancel-first + sweep close mechanics are all byte-for-byte unchanged). (paper trading, 2026-09-05)
@@ -847,8 +848,13 @@ function deriveLedger(mode, sources = {}) {
   // block stamps tp1_pnl on the live position — counting both double-books the
   // leg on every subsequent run). tp1LegAlreadyInClosedRecords is the single
   // shared predicate; recordExternalClose uses the SAME one for the mirror case.
+  // v2.6.2: a position whose TP1 was SKIPPED as unhalvable carries tp1_hit:true
+  // with NO leg at all (nothing was sold). tp1_pnl is 0 so the arithmetic is
+  // already right, but the guard is explicit so the invariant is visible and
+  // testable — and so a future edit cannot quietly book a phantom half.
   const openTp1Sum = open.reduce((s, r) => {
     if (!r.tp1_hit) return s;
+    if (r.tp1_skipped_unhalvable === true) return s;
     if (tp1LegAlreadyInClosedRecords(r, closedAll)) return s;
     return s + (r.tp1_pnl || 0);
   }, 0);
@@ -1232,9 +1238,13 @@ async function recordExternalClose({ pos, sharesClosed, alpacaClient, reasonKind
   // as a separate closed PARTIAL record (`is_full_close:false`, same id) — that
   // record already carries it. tp1LegAlreadyInClosedRecords is the shared guard
   // (the same one deriveLedger uses for the mirror case).
+  // v2.6.2: `pos.tp1_skipped_unhalvable` means TP1 was SKIPPED (stop moved to BE,
+  // nothing sold) — there is no leg to carry. tp1LegPnl is 0 so `!== 0` already
+  // excludes it; the explicit term documents the case and is asserted by test.
   const tp1LegPnl       = Number(pos.tp1_pnl) || 0;
   const tp1AlreadyBooked = tp1LegAlreadyInClosedRecords(pos, closed);
-  const includeTp1Leg   = Boolean(isFullClose && pos.tp1_hit && tp1LegPnl !== 0 && !tp1AlreadyBooked);
+  const includeTp1Leg   = Boolean(isFullClose && pos.tp1_hit && tp1LegPnl !== 0
+                                  && pos.tp1_skipped_unhalvable !== true && !tp1AlreadyBooked);
   const tradeTotalPnl   = includeTp1Leg
     ? parseFloat((tp1LegPnl + pnlRounded).toFixed(2))
     : pnlRounded;
@@ -1376,6 +1386,104 @@ function isV2_2Position(pos) {
       || !!pos.brokerStopOrderId;
 }
 
+// ═════════════════════════════════════════════════════════════════════════════
+// v2.6.2 — THE ONE PLACE THAT COMPUTES A TP1 QUANTITY
+// ═════════════════════════════════════════════════════════════════════════════
+//
+// THE LIVE FAILURE (CAT, 1 share, entry $548.38, opened 2026-11-23). Its RSI(14)
+// reached 50 on 2026-12-18 and the TP1 partial failed on EVERY cycle after:
+//
+//   {"kind":"tp1_close_fail","symbol":"CAT",
+//    "error":"Partial qty 1 >= total 1 — use closePosition() for full closes",
+//    "reprotected":true}            (17:01, 17:15, 17:32, 17:45 UTC and on)
+//
+// Branch A computed `Math.max(1, Math.floor(1 * 0.50))` = `Math.max(1, 0)` = **1**,
+// i.e. the WHOLE position, and `alpaca-executor.closePartial` correctly refuses a
+// "partial" that is the entire holding (:343). Two consequences, the second being
+// the one that actually costs money:
+//   1. CHURN — every failure cancelled the resting stop and re-placed it (8
+//      cancel/replace orders on 18 Dec alone), each leaving a brief naked gap.
+//   2. **THE STOP NEVER MIGRATED TO BREAK-EVEN.** CAT's stop stayed at the
+//      ORIGINAL $508 against a $548.38 entry, so the whole +$22.73 gain was
+//      unprotected and a retrace would have booked a ~$40 loss on a trade that
+//      had already earned its break-even.
+//
+// THREE DIFFERENT ROUNDINGS LIVED IN THIS FILE, which is how the bug survived:
+//   maintainV2_2BrokerOrders (short runner-stop sizing) : Math.floor      -> 0
+//   maintainV2_2BrokerOrders (short TP1 OCO)            : Math.floor      -> 0
+//   checkPositions Branch A  (the long daily-poll TP1)  : Math.max(1,...) -> 1
+//   run() v2.2 TP1 fill detection                       : Math.floor      -> 0
+// A qty of 0 would have submitted a zero-quantity order on the broker-OCO path;
+// a qty of shares_total is the CAT refusal. BOTH are "unusable", so they now come
+// from ONE helper and every call site asks the same question.
+//
+// NOT A RULE CHANGE. The 50% TP1 portion is untouched (CONFIG.tp1Portion = 0.50,
+// instructor canon) — this only decides what happens when that 50% cannot be
+// expressed in whole shares.
+
+/**
+ * v2.6.2 — the single source of truth for "how many shares does TP1 sell?".
+ *
+ * A TP1 quantity is USABLE only when it is at least 1 share AND strictly fewer
+ * than the whole position. Anything else cannot be a partial close:
+ *   qty === 0            -> nothing to sell (1 share x 50% floors to zero)
+ *   qty >= sharesTotal   -> that is a FULL close, not a partial (the CAT refusal)
+ *
+ * @param {number} sharesTotal — the position's immutable original size
+ * @param {number} [portion]   — CONFIG.tp1Portion (0.50 = instructor canon)
+ * @returns {{sharesTotal:number, qty:number, runnerShares:number, usable:boolean, reason:(string|null)}}
+ *          When NOT usable, `qty` is 0 and `runnerShares` is the FULL position —
+ *          because nothing is sold.
+ */
+function tp1SplitFor(sharesTotal, portion = CONFIG.tp1Portion) {
+  const total = Math.floor(Number(sharesTotal) || 0);
+  const raw   = Math.floor(total * portion);
+  const usable = total >= 2 && raw >= 1 && raw < total;
+  return {
+    sharesTotal:  total,
+    qty:          usable ? raw : 0,
+    runnerShares: usable ? total - raw : total,
+    usable,
+    reason: usable ? null
+      : total <= 0   ? 'no_shares'
+      : raw < 1      ? 'rounds_to_zero'
+      :                'rounds_to_whole_position',
+  };
+}
+
+/**
+ * v2.6.2 — the break-even stop price, extracted VERBATIM from the Branch A TP1
+ * path so the unhalvable branch cannot invent its own convention. Direction-aware
+ * penny rounding that ALWAYS locks >= 1c/share: round to the nearest cent first
+ * (float-safe), then bias one cent in the favourable direction. Long BE =
+ * entry + $0.01, short BE = entry - $0.01 — which is what the existing live
+ * records show (e.g. IBM entry 217.23 -> BE stop 217.24).
+ */
+function breakEvenStopPrice(pos) {
+  const beCents = Math.round(pos.entry * 100);
+  const beBias  = pos.side === 'long' ? 1 : -1;
+  return (beCents + beBias) / 100;
+}
+
+/**
+ * v2.6.2 — is this position's TP1 UNHALVABLE, i.e. should the RSI-50 trigger
+ * de-risk instead of selling? ALAN'S DECISION, and the reasoning is his: TP1 does
+ * two jobs — bank half and de-risk — and with one share you cannot do the first
+ * but you can absolutely do the second.
+ *
+ * Deliberately NOT `shares_total === 1`: the unusable cases are a qty of 0 or a
+ * qty that is the whole position (see tp1SplitFor).
+ *
+ * `tp1_skipped_unhalvable` is the SINGLE-FIRE guard — once the stop is at BE this
+ * returns false forever, so the cancel/replace churn cannot resume. (`tp1_hit` is
+ * also set by the handler, so this is belt AND braces.)
+ */
+function shouldSkipTp1AsUnhalvable(pos) {
+  if (!pos || pos.tp1_hit === true) return false;
+  if (pos.tp1_skipped_unhalvable === true) return false;
+  return !tp1SplitFor(pos.shares_total ?? pos.shares).usable;
+}
+
 /** Find an open Alpaca order by client_order_id suffix (e.g. "-tp1" or "-stop"). */
 async function findOpenOrder(alpacaClient, symbol, clientOrderIdSuffix) {
   // v2.4.2 FIX — match the suffix at end-of-id OR immediately before a trailing
@@ -1440,11 +1548,15 @@ async function maintainV2_2BrokerOrders(pos, executor, closes) {
   // (shares_remaining) at BE — unchanged. LONGS are unaffected (they carry no
   // resting TP1 limit — long TP1 is the cancel-first daily-poll close), so a
   // long keeps a full-size stop until its close cancels it.
+  // v2.6.2: the split now comes from the shared tp1SplitFor helper. When the 50%
+  // is UNUSABLE (1-share position etc.) there is no TP1 half to leave free, so the
+  // stop keeps reserving the FULL position — identical to the pre-v2.6.2 result
+  // (floor(1 x 0.50) = 0 -> runnerShares 1 -> stopShares 1), just no longer by
+  // accident. No behaviour change for any halvable position.
   let stopShares = pos.shares_remaining ?? pos.shares;
   if (pos.side === 'short' && !pos.tp1_hit) {
-    const pendingTp1Qty = Math.floor((pos.shares_total ?? pos.shares) * CONFIG.tp1Portion);
-    const runnerShares  = (pos.shares_total ?? pos.shares) - pendingTp1Qty;
-    if (runnerShares >= 1) stopShares = runnerShares;
+    const split = tp1SplitFor(pos.shares_total ?? pos.shares);
+    if (split.usable) stopShares = split.runnerShares;
   }
 
   // ── (Re)establish the resting stop at the correct size/price ──────────────
@@ -1536,9 +1648,15 @@ async function maintainV2_2BrokerOrders(pos, executor, closes) {
     return;
   }
 
-  const tp1Qty = Math.floor(pos.shares_total * CONFIG.tp1Portion);
-  if (tp1Qty < 1) {
-    console.warn(`  [V2.2] ${pos.symbol} share count too small to split — no TP1 limit placed`);
+  // v2.6.2 — shared split. A short whose 50% is UNUSABLE gets NO resting TP1 OCO
+  // (an order for 0 shares is not submittable), exactly as before; what v2.6.2
+  // adds is that checkPositions Branch A now lets that short through to the
+  // unhalvable handler, so its stop still migrates to break-even at RSI 50
+  // instead of the position having no TP1 behaviour at all.
+  const tp1Split = tp1SplitFor(pos.shares_total);
+  const tp1Qty   = tp1Split.qty;
+  if (!tp1Split.usable) {
+    console.warn(`  [V2.2] ${pos.symbol} share count too small to split (${tp1Split.sharesTotal} sh, ${tp1Split.reason}) — no TP1 limit placed; the RSI-50 de-risk is handled by the v2.6.2 unhalvable path`);
     return;
   }
 
@@ -2081,14 +2199,20 @@ async function bookQueuedExitFill({ pos, order, filledQty, executor, closedPosit
   // record already holds that same leg (the broker-OCO TP1 path writes one). The
   // shared predicate defaults to "already booked" on ambiguity: for an accounting
   // fix, never inflate.
-  const tp1Leg = (pos.tp1_hit && !tp1LegAlreadyInClosedRecords(pos, closedPositions))
+  // v2.6.2: an UNHALVABLE TP1 stamped tp1_hit with NO leg (nothing was sold), so
+  // there is nothing to carry — and the record is SINGLE-LEG.
+  const tp1SkippedUnhalvable = pos.tp1_skipped_unhalvable === true;
+  const tp1Leg = (pos.tp1_hit && !tp1SkippedUnhalvable && !tp1LegAlreadyInClosedRecords(pos, closedPositions))
     ? (pos.tp1_pnl || 0) : 0;
   const totalPnl = parseFloat((legPnl + tp1Leg).toFixed(2));
   const outcome  = totalPnl >= 0 ? 'WIN' : 'LOSS';
   const icon     = totalPnl >= 0 ? '✅' : '❌';
   const isTp2    = pos.tp1_hit === true;
   const tp1Src   = pos.tp1_pnl_source || (pos.tp1_hit ? 'estimate' : null);
-  const combinedSource = isTp2
+  // v2.6.2: with no TP1 leg the provenance follows THIS leg alone — otherwise the
+  // phantom 'none' source would downgrade a genuine broker fill to 'estimate'
+  // (the queued-exit twin of the same fix in checkPositions Branch B).
+  const combinedSource = (isTp2 && !tp1SkippedUnhalvable)
     ? ((tp1Src === 'alpaca_fill' && pnlSource === 'alpaca_fill') ? 'alpaca_fill' : 'estimate')
     : pnlSource;
 
@@ -2756,6 +2880,172 @@ function calcPositionSize(entry, stopLoss) {
   };
 }
 
+// ═════════════════════════════════════════════════════════════════════════════
+// v2.6.2 — TP1 CANNOT BE HALVED: DE-RISK INSTEAD OF SELLING
+// ═════════════════════════════════════════════════════════════════════════════
+//
+// ALAN'S DECISION, verbatim in substance: "When TP1 cannot halve a position, do
+// not sell anything: move the stop to break-even and let the position run to TP2."
+// TP1 does two jobs — bank half and de-risk — and on a 1-share position you cannot
+// do the first but you can absolutely do the second.
+//
+// WHAT THIS DELIBERATELY DOES NOT DO:
+//   * It does NOT sell a share. `shares_remaining` stays at the FULL size.
+//   * It books NO P&L (`tp1_pnl` 0, `tp1_shares` 0) and writes NO `trades-sid.csv`
+//     row — there was no fill, and a journal row implies one. (It therefore cannot
+//     touch the v2.6.1 entry counter either, which only counts bare long/short
+//     rows, but writing nothing makes that true by construction.)
+//   * It does NOT force a minimum share count. Alan rejected that explicitly: two
+//     shares of a ~$1,000 name would be ~19% of a $10.5K account, nearly double the
+//     10% position cap. `calcPositionSize` and the cap are untouched.
+//
+// WHY `tp1_hit` IS SET ANYWAY (the decision that needed auditing): `tp1_hit` is the
+// Branch A / Branch B router. Leaving it false would keep the position in Branch A
+// forever — it could then only ever exit on a stop, never via the TP2 SMA50/200
+// path, which is precisely where Alan wants it to run to. Every other consumer was
+// checked against a 0-value leg:
+//   * deriveLedger   — adds an open position's tp1_pnl; 0 adds nothing, AND the
+//                      skip flag is now an explicit early-return there.
+//   * recordExternalClose — `includeTp1Leg` requires `tp1LegPnl !== 0`, so a
+//                      skipped TP1 can never be carried into a full close.
+//   * Branch B       — `totalPnl = (tp1_pnl || 0) + tp2Pnl` = the single real leg,
+//                      and the combined `pnl_source` now follows TP2 alone (a
+//                      phantom 'estimate' TP1 leg must not downgrade a real fill).
+//   * maintainV2_2BrokerOrders — tp1_hit ⇒ expected stop = entry (BE) on
+//                      `shares_remaining`, which is exactly what we just placed, so
+//                      the 5c drift tolerance leaves it alone: no churn.
+//   * run() v2.2 TP1 fill detection — skipped (it requires !tp1_hit), so a share
+//                      delta can never be mistaken for a TP1 fill after this.
+// `tp1_skipped_unhalvable` + `tp1_reason:'rsi50_unhalvable'` are the provenance a
+// human reading the record later needs to see that TP1 was SKIPPED, not taken.
+
+/**
+ * Migrate a position's protective stop to break-even WITHOUT selling anything,
+ * because its TP1 quantity is unusable. Fires once per position (the caller gates
+ * on shouldSkipTp1AsUnhalvable, and the stamped flag closes the loop).
+ *
+ * Order of operations mirrors the v2.2.5 / v2.2.6 cancel-first fixes, because the
+ * same held-shares trap applies to REPLACING a stop:
+ *   (0) If a resting stop is ALREADY at BE for the full size, adopt it (idempotent
+ *       — covers a crash between placing the order and saving state).
+ *   (1) Cancel the tracked stop BY ID (robust to `-stop-<ts>` AND `-restop-<ts>`;
+ *       note findOpenOrder's `-stop(-\d+)?$` does NOT match `-restop-<ts>`, which
+ *       is exactly what the live CAT churn kept producing), sweep the symbol, then
+ *       WAIT for Alpaca to release the shares.
+ *   (2) Place the BE stop on the FULL remaining size.
+ *   (*) On failure: re-protect at the ORIGINAL stop, alarm, and DO NOT stamp the
+ *       flag — the migration is retried next cycle. An unprotected position is a
+ *       worse outcome than one more attempt.
+ *
+ * @returns {{migrated:boolean, bePrice:number, stopOrderId:(string|null), error:(string|null)}}
+ */
+async function skipTp1MigrateToBreakEven({ pos, executor = null, triggerDate, rsi }) {
+  const split    = tp1SplitFor(pos.shares_total ?? pos.shares);
+  const bePrice  = breakEvenStopPrice(pos);
+  const qty      = pos.shares_remaining ?? pos.shares_total ?? pos.shares;
+  const origStop = pos.orig_stop ?? pos.stopLoss;
+  let stopOrderId = pos.brokerStopOrderId || null;
+  let migrated    = !executor;        // dry_run / no-executor: nothing to place
+  let errorMsg    = null;
+
+  if (executor) {
+    // (0) Already at BE? Adopt it rather than cancel/replace (idempotent).
+    let already = null;
+    try {
+      const openOrders = await executor.client.listOrders({ status: 'open', symbols: pos.symbol, limit: 50 });
+      already = (openOrders || []).find(o =>
+        o && o.type === 'stop' &&
+        Math.abs(parseFloat(o.stop_price) - bePrice) < 0.005 &&
+        parseInt(o.qty, 10) === qty);
+    } catch (_) { /* fall through to the cancel/replace path */ }
+
+    if (already) {
+      stopOrderId = already.id;
+      migrated    = true;
+      console.log(`\n    ℹ ${pos.symbol} stop is ALREADY at break-even $${bePrice.toFixed(2)} (${qty} sh, order ${already.id}) — adopting it, nothing re-placed`);
+    } else {
+      // (1) Release the shares held by whatever stop is resting.
+      try {
+        if (pos.brokerStopOrderId) await executor.cancelOrderById(pos.brokerStopOrderId);
+        const lingeringStop = await findOpenOrder(executor.client, pos.symbol, '-stop');
+        if (lingeringStop) await executor.cancelOrderById(lingeringStop.id);
+        await executor.cancelAllOpenOrders(pos.symbol);
+        await executor.waitForNoOpenOrders(pos.symbol);
+      } catch (err) {
+        console.log(`\n    ⚠ Could not cancel the resting stop for ${pos.symbol} before the BE migration: ${err.message} — attempting the placement anyway`);
+      }
+
+      // (2) Place the break-even stop on the FULL remaining size.
+      try {
+        const rp = await executor.placeStop(pos, qty, bePrice, 'stop');
+        stopOrderId = rp.stopOrderId;
+        migrated    = true;
+      } catch (err) {
+        errorMsg = err.message;
+        // (*) NEVER leave it naked — put the ORIGINAL stop back and retry next run.
+        let reprotected = false;
+        try {
+          const rp = await executor.placeStop(pos, qty, origStop, 'restop');
+          pos.brokerStopOrderId = rp.stopOrderId;
+          reprotected = true;
+        } catch (rpErr) {
+          console.log(`\n    🚨 RE-PROTECT FAILED for ${pos.symbol}: ${rpErr.message}`);
+        }
+        console.log(`\n    🚫 Break-even migration FAILED for ${pos.symbol}: ${err.message} — ${reprotected ? `re-protected at the original stop $${Number(origStop).toFixed(2)}` : 'RE-PROTECT FAILED'}, will retry next run`);
+        writeLog({
+          kind: 'tp1_unhalvable_be_fail', symbol: pos.symbol, side: pos.side,
+          sharesTotal: split.sharesTotal, bePrice, error: err.message, reprotected,
+        });
+        // Alert on the FIRST failure only — a repeating placement error must not
+        // become the very per-cycle spam this release exists to stop.
+        pos.tp1_unhalvable_attempts = (pos.tp1_unhalvable_attempts || 0) + 1;
+        if (pos.tp1_unhalvable_attempts === 1) {
+          tg.alertTp1Unhalvable({
+            symbol: pos.symbol, side: pos.side, sharesTotal: split.sharesTotal,
+            entry: pos.entry, bePrice, rsi, triggerDate, stopPlaced: false,
+            error: err.message, reprotected, mode: pos.mode || CONFIG.tradingMode,
+          }).catch(() => {});
+        }
+        return { migrated: false, bePrice, stopOrderId: null, error: err.message };
+      }
+    }
+  }
+
+  // ── Stamp the position: TP1 SKIPPED, nothing sold, nothing booked ──────────
+  pos.tp1_hit                 = true;   // routes to Branch B (TP2 SMA50/200/BE/timeout)
+  pos.tp1_date                = triggerDate;
+  pos.tp1_price               = null;   // no fill happened
+  pos.tp1_shares              = 0;
+  pos.tp1_pnl                 = 0;
+  pos.tp1_reason              = 'rsi50_unhalvable';
+  pos.tp1_rsi                 = rsi;
+  pos.tp1_pnl_source          = 'none';
+  pos.tp1_skipped_unhalvable  = true;                 // single-fire + provenance
+  pos.tp1_skipped_reason      = split.reason;         // 'rounds_to_zero' | 'rounds_to_whole_position' | 'no_shares'
+  // UNCHANGED — nothing was sold. Deliberately re-stamped as the qty we just
+  // PROTECTED rather than split.sharesTotal: if a position ever reached here with
+  // shares_remaining < shares_total (an external partial, say), overwriting it with
+  // the original size would desync local state from the broker.
+  pos.shares_remaining        = qty;
+  pos.stopLoss                = bePrice;              // BE, locks >= 1c/share
+  if (stopOrderId) pos.brokerStopOrderId = stopOrderId;
+
+  writeLog({
+    kind: 'tp1_skipped_unhalvable', symbol: pos.symbol, side: pos.side,
+    sharesTotal: split.sharesTotal, reason: split.reason, rsi,
+    triggerDate, bePrice, origStop, stopOrderId, shares_sold: 0, pnl_booked: 0,
+  });
+
+  tg.alertTp1Unhalvable({
+    symbol: pos.symbol, side: pos.side, sharesTotal: split.sharesTotal,
+    entry: pos.entry, bePrice, rsi, triggerDate, stopPlaced: migrated,
+    origStop, mode: pos.mode || CONFIG.tradingMode,
+  }).catch(() => {});
+
+  console.log(`\n    🔒 TP1 NOT HALVABLE — ${pos.symbol} ${split.sharesTotal} sh: sold NOTHING, stop $${Number(origStop).toFixed(2)} -> $${bePrice.toFixed(2)} (break-even). Runs on to TP2.`);
+  return { migrated: true, bePrice, stopOrderId, error: errorMsg };
+}
+
 // ── Position Monitor — V2.1 Dynamic TP1 / TP2 Exit ────────────────────────────
 // V2.1 introduces a two-stage exit. Per instructor S3_P1 (long) / S3_P2 (short):
 //
@@ -2912,6 +3202,14 @@ async function checkPositions(executor = null) {
 
       // ── Branch A: TP1 not yet hit ─────────────────────────────────────────
       if (!pos.tp1_hit) {
+        // v2.6.2 — HOISTED, unchanged: the RSI-50 TP1 trigger (long >= 50 /
+        // short <= 50, instructor canon). It is a pure read of this bar's RSI and
+        // is computed here only because the v2.2-short routing immediately below
+        // now has to know whether an UNHALVABLE TP1 is due on this bar.
+        const rsi50Hit = pos.side === 'long' ? rsi >= 50 : rsi <= 50;
+        // v2.6.2 — TP1 CANNOT BE HALVED (see skipTp1MigrateToBreakEven): sell
+        // nothing, migrate the stop to break-even, run on to TP2.
+        const unhalvableTp1Due = CONFIG.useDynamicTp && rsi50Hit && shouldSkipTp1AsUnhalvable(pos);
         // V2.2.1 HYBRID routing:
         //   SHORTS: broker-side resting GTC stop + resting GTC TP1 limit handle
         //           both exits. syncPositions detects fills and updates state
@@ -2921,7 +3219,13 @@ async function checkPositions(executor = null) {
         //           per backtest evidence that close-based longs book bigger
         //           partials in bullish markets). Skip the stop simulation
         //           below but DO process the RSI 50 close-based TP1 check.
-        if (posIsV2_2 && pos.side === 'short') continue;
+        //
+        //   v2.6.2 EXCEPTION: a v2.2 SHORT whose TP1 split is UNUSABLE never had a
+        //   resting TP1 OCO placed at all (maintainV2_2BrokerOrders returns early
+        //   on an unsubmittable 0-share order), so Branch A is the ONLY place its
+        //   de-risk can ever happen. Let exactly that case through — every other
+        //   v2.2 short still skips Branch A entirely, byte-for-byte as before.
+        if (posIsV2_2 && pos.side === 'short' && !unhalvableTp1Due) continue;
         const skipStopSim = posIsV2_2;  // long v2.2 still needs TP1 check
 
         // Original stop check — full stop-out before TP1 = full loss on shares_total
@@ -3056,9 +3360,30 @@ async function checkPositions(executor = null) {
         }  // end !skipStopSim
 
         // RSI 50 check — TP1 trigger (v2.1 close-based, fires for v2.1 positions
-        // and v2.2.1 LONGS — v2.2.1 SHORTS already `continue`d above)
-        const rsi50Hit = pos.side === 'long' ? rsi >= 50 : rsi <= 50;
+        // and v2.2.1 LONGS — v2.2.1 SHORTS already `continue`d above).
+        // v2.6.2: `rsi50Hit` is computed at the top of Branch A (unchanged
+        // expression) because the short routing needs it; this gate is identical.
         if (!rsi50Hit) continue;
+
+        // ── v2.6.2: TP1 CANNOT BE HALVED → DE-RISK, DON'T SELL ──────────────
+        // THE LIVE CAT BUG. `Math.max(1, Math.floor(1 * 0.50))` = 1 = the whole
+        // position, so closePartial refused `Partial qty 1 >= total 1` on EVERY
+        // cycle, churning the stop and — the part that matters — never migrating
+        // it to break-even. Now: sell nothing, move the stop to BE, run to TP2.
+        if (unhalvableTp1Due) {
+          const skip = await skipTp1MigrateToBreakEven({ pos, executor, triggerDate: c.date, rsi });
+          if (!skip.migrated) {
+            // Stop placement failed — position re-protected at the original stop,
+            // flag NOT stamped, retried next run. (Alerted on the first failure
+            // only, so this cannot become per-cycle spam.)
+            stillOpen.push(pos);
+            positionHandled = true;
+            break;
+          }
+          // tp1_hit is now true → later bars in THIS SAME scan fall through to
+          // Branch B, exactly as the normal TP1 path does.
+          continue;
+        }
 
         // V2.0 fallback: full close at RSI 50 if dynamic TP disabled
         if (!CONFIG.useDynamicTp) {
@@ -3154,7 +3479,11 @@ async function checkPositions(executor = null) {
         // ACCOUNTING ONLY — the RSI-50 trigger + share math + BE stop are
         // unchanged (instructor rule untouched). These are `let` so the confirmed
         // fill can override; the dry_run / re-protect paths keep the estimate.
-        const tp1Shares  = Math.max(1, Math.floor(pos.shares_total * CONFIG.tp1Portion));
+        // v2.6.2 — the shared split. Reached ONLY when it is usable (>= 1 share and
+        // strictly fewer than the whole position); the unusable case was handled
+        // above. The old `Math.max(1, Math.floor(...))` is GONE: on a 1-share
+        // position it produced the whole position, which is the CAT refusal.
+        const tp1Shares  = tp1SplitFor(pos.shares_total).qty;
         let   exitPrice  = c.close;
         let   tp1Pnl     = realisedPnlFor(pos.side, pos.entry, exitPrice, tp1Shares);
         let   tp1PnlSource = 'estimate';
@@ -3163,9 +3492,9 @@ async function checkPositions(executor = null) {
         // Direction-aware penny rounding, ALWAYS locks ≥ 1¢/share profit.
         // Round to nearest cent first (float-safe), then bias 1¢ in the
         // favourable direction (long: 1¢ above entry; short: 1¢ below).
-        const beCents = Math.round(pos.entry * 100);
-        const beBias  = pos.side === 'long' ? 1 : -1;
-        const bePrice = (beCents + beBias) / 100;
+        // v2.6.2: extracted VERBATIM into breakEvenStopPrice() so the unhalvable
+        // path mirrors this convention instead of inventing its own.
+        const bePrice = breakEvenStopPrice(pos);
         const runnerShares = pos.shares_total - tp1Shares;
 
         // ── v2.6.0: market CLOSED → queue the TP1 partial for the open ──────
@@ -3588,9 +3917,14 @@ async function checkPositions(executor = null) {
       const icon         = totalPnl >= 0 ? '✅' : '❌';
 
       // Combined pnl_source: alpaca_fill only if BOTH legs were real fills.
+      // v2.6.2: when TP1 was SKIPPED as unhalvable there IS no first leg — the
+      // record is single-leg — so the provenance follows TP2 alone. Without this
+      // the phantom 'none' source would downgrade a genuine fill to 'estimate'.
       const tp1Src = pos.tp1_pnl_source || 'estimate';
-      const combinedSource = (tp1Src === 'alpaca_fill' && tp2PnlSource === 'alpaca_fill')
-        ? 'alpaca_fill' : 'estimate';
+      const combinedSource = pos.tp1_skipped_unhalvable === true
+        ? tp2PnlSource
+        : (tp1Src === 'alpaca_fill' && tp2PnlSource === 'alpaca_fill')
+          ? 'alpaca_fill' : 'estimate';
 
       const tp2ClosedRec = {
         ...pos,
@@ -3816,9 +4150,15 @@ async function run() {
           // Heuristic: posIsV2_2 + the partial close is ~50% of shares_total
           // (matches CONFIG.tp1Portion). Robust for paper-validation purposes;
           // would be tightened to client_order_id matching for live.
+          // v2.6.2 — the shared split gates this too. If the 50% is UNUSABLE there
+          // was never a TP1 order to fill, so a share delta on such a position is
+          // NOT a TP1 fill and must not stamp a phantom tp1_pnl. (Pre-v2.6.2 a
+          // 1-share position computed expectedTp1Qty 0 with tolerance 1, so a
+          // 1-share delta would have matched.)
           const livePos = stillOpen.find(p => p.id === pos.id);
-          if (livePos && isV2_2Position(livePos) && !livePos.tp1_hit) {
-            const expectedTp1Qty = Math.floor(livePos.shares_total * CONFIG.tp1Portion);
+          const liveSplit = livePos ? tp1SplitFor(livePos.shares_total ?? livePos.shares) : null;
+          if (livePos && isV2_2Position(livePos) && !livePos.tp1_hit && liveSplit.usable) {
+            const expectedTp1Qty = liveSplit.qty;
             const tolerance = Math.max(1, Math.floor(expectedTp1Qty * 0.10)); // 10% slack on share count
             if (Math.abs(deltaShares - expectedTp1Qty) <= tolerance) {
               // Pull the best-guess fill price from Alpaca for the tp1_price field
@@ -4476,4 +4816,13 @@ export {
   // v2.6.1 - exported so the suite can drive the real entry counter.
   countTodayEntries,
   entryBudgetFor,
+  // v2.6.2 — TP1 on a position too small to halve. tp1SplitFor is the ONE place
+  // a TP1 quantity is computed (all four call sites use it); breakEvenStopPrice is
+  // the BE convention extracted verbatim from the normal TP1 path; the other two
+  // are the gate and the handler. Exported for the regression suite, which drives
+  // the handler for real against a mock broker. Inert on the direct-run path.
+  tp1SplitFor,
+  breakEvenStopPrice,
+  shouldSkipTp1AsUnhalvable,
+  skipTp1MigrateToBreakEven,
 };

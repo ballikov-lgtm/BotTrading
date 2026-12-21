@@ -29,7 +29,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OUT  = path.join(ROOT, 'docs', 'sid', 'index.html');
 
-const STRATEGY_VERSION = '2.6.1';
+const STRATEGY_VERSION = '2.6.2';
 // v2.4.1 (2026-07-18) = ACCOUNTING RECONCILE. NOT a signal-logic change: the headline
 // LIVE net-P&L now reads the REAL Alpaca paper-account equity from
 // alpaca-account-sid.json (reconciled to the broker's fills) instead of summing the
@@ -446,12 +446,18 @@ function renderOpenPositionsCards(rows) {
     //   STOP/BE — the current stop (pre-TP1) or break-even (post-TP1).
     const ind = scanIndBySymbol[r.symbol] || {};
     const tp1Hit = !!r.tp1_hit;
+    // v2.6.2: a position too small to halve takes NO TP1 sale - the stop is moved to
+    // break-even instead. tp1_hit is set (it routes the position to the TP2 scan), so
+    // without this the card would claim "BANKED" when nothing was ever sold.
+    const tp1Skipped = r.tp1_skipped_unhalvable === true;
     const curRsi = ind.rsi;
     const rsiStr = curRsi != null ? Number(curRsi).toFixed(1) : '—';
     // RSI-vs-50 progress: long wants RSI up to 50, short wants RSI down to 50.
     const rsiReached = curRsi != null && (isLong ? curRsi >= 50 : curRsi <= 50);
-    const tp1Color = tp1Hit ? '#00ffff' : (rsiReached ? '#39ff14' : '#ffaa00');
-    const tp1Status = tp1Hit
+    const tp1Color = tp1Skipped ? '#ffaa00' : tp1Hit ? '#00ffff' : (rsiReached ? '#39ff14' : '#ffaa00');
+    const tp1Status = tp1Skipped
+      ? 'N/A · TOO SMALL TO HALVE → STOP AT BE'
+      : tp1Hit
       ? 'BANKED'
       : rsiReached
         ? 'RSI 50 REACHED'
@@ -461,7 +467,7 @@ function renderOpenPositionsCards(rows) {
       : '';
     const sma50Str  = ind.dailySma50  != null ? `$${Number(ind.dailySma50).toFixed(2)}`  : '—';
     const sma200Str = ind.dailySma200 != null ? `$${Number(ind.dailySma200).toFixed(2)}` : '—';
-    const stopLabel = tp1Hit ? 'BE STOP' : 'STOP';
+    const stopLabel = tp1Hit ? 'BE STOP' : 'STOP';   // v2.6.2: a skipped TP1 also sits at BE
     const exitTargets = `
       <div class="pos-exits" title="Dynamic exit targets from the last scanner run (3×/day). TP1 = RSI(14) reaches 50 (long ≥50 close / short ≤50 touch). TP2 = price touches daily SMA50 or SMA200 (closes the runner). ${stopLabel} = current protective stop.">
         <div class="pos-exit-row">
@@ -1541,7 +1547,7 @@ const html = `<!DOCTYPE html>
 ${PAPER_TRADING_MODE ? `
 <!-- PAPER TRADING BANNER -->
 <div style="background:linear-gradient(90deg,#00ffff 0%,#ff1493 100%);color:#000;padding:10px 16px;font-family:'Courier New',monospace;font-weight:bold;font-size:13px;text-align:center;letter-spacing:2px;border-bottom:2px solid #00ffff;text-shadow:0 0 4px rgba(255,255,255,0.5);">
-  ⚠ PAPER TRADING · V2.6.1 CLOSE-WINDOW ENTRIES 2026-10-24 · A NEW TRADE IS NOW JUDGED ~3 MINUTES BEFORE THE BELL, BECAUSE THE RULE HAS ALWAYS BEEN ENTER-AT-THE-CLOSE · AN EXIT THAT RIPENS AFTER THE CLOSE IS STILL HANDED TO THE BROKER FOR THE NEXT OPEN · NO REAL MONEY AT RISK ⚠
+  ⚠ PAPER TRADING · V2.6.2 TP1 ON A POSITION TOO SMALL TO HALVE 2026-12-20 · WHEN A POSITION IS TOO SMALL TO SELL HALF OF, THE BOT NOW SELLS NOTHING AND MOVES THE STOP TO BREAK-EVEN INSTEAD · ENTRY IS STILL JUDGED ~3 MINUTES BEFORE THE BELL (V2.6.1) · NO REAL MONEY AT RISK ⚠
 </div>` : ''}
 <div class="container">
 
@@ -1549,7 +1555,7 @@ ${PAPER_TRADING_MODE ? `
   <header>
     <div>
       <div class="brand">SID // v${STRATEGY_VERSION}${PAPER_TRADING_MODE ? ' <span style="color:#ff1493;font-size:0.55em;">[PAPER]</span>' : ''}</div>
-      <div class="brand-sub">V2.6.1 CLOSE-WINDOW ENTRIES · ENTRY = THE CLOSING BAR, NOT A MID-SESSION GUESS · NO EXIT CAN SLIP PAST THE CLOSE · HEADLINE = REAL ALPACA PAPER EQUITY (REFRESHED EVERY RUN) · DUAL MODE PDT / PDT-SAFE · ${HEADLINE_BACKTEST_WR}% BACKTEST WR · PF 3.19</div>
+      <div class="brand-sub">V2.6.2 UNHALVABLE TP1 = DE-RISK, NEVER A FORCED SALE · ENTRY = THE CLOSING BAR, NOT A MID-SESSION GUESS · NO EXIT CAN SLIP PAST THE CLOSE · HEADLINE = REAL ALPACA PAPER EQUITY (REFRESHED EVERY RUN) · DUAL MODE PDT / PDT-SAFE · ${HEADLINE_BACKTEST_WR}% BACKTEST WR · PF 3.19</div>
     </div>
     <div class="header-right">
       <div id="market-clock" class="market-clock">
@@ -1670,7 +1676,7 @@ The ${HEADLINE_BACKTEST_WR}% WR / ${HEADLINE_BACKTEST_TRADES}-trade AUTO-tier 5y
                 ${backtestSegments.map(s => `<div class="legend-item"><span><span class="legend-swatch" style="background:${s.color};color:${s.color}"></span>${s.label}</span><span style="color:${s.color}">${s.value}</span></div>`).join('')}
               </div>
             </div>
-            <div class="perf-note">V2.6.1 · LIVE HEADLINE = REAL ALPACA PAPER EQUITY (REFRESHED EVERY RUN, FLAGGED IF STALE) · REALISED P&L RECONCILED TO ALPACA FILLS · BACKTEST TAKES EVERY SIGNAL WITH NO CAPS (LIVE ADDS A 5-CONCURRENT CAP + GATES BULLISH-ASSET SHORTS) · 5Y · AUTO TIER (80 TICKERS) · FIXED $200 RISK</div>
+            <div class="perf-note">V2.6.2 · LIVE HEADLINE = REAL ALPACA PAPER EQUITY (REFRESHED EVERY RUN, FLAGGED IF STALE) · REALISED P&L RECONCILED TO ALPACA FILLS · BACKTEST TAKES EVERY SIGNAL WITH NO CAPS (LIVE ADDS A 5-CONCURRENT CAP + GATES BULLISH-ASSET SHORTS) · 5Y · AUTO TIER (80 TICKERS) · FIXED $200 RISK</div>
           </div>
           <div class="perf-only-live">
             <div class="donut-wrap">

@@ -287,6 +287,64 @@ export async function alertTp2CloseFailed({ symbol, side, runnerShares, reason, 
   return sendMessage(msg);
 }
 
+/**
+ * v2.6.2 — TP1 fired on a position too small to halve, so NOTHING was sold and the
+ * stop was moved to break-even instead. Informational on the success path (it is
+ * the designed behaviour, not an alarm) and loud only when the stop placement
+ * failed. Fires ONCE per position: the caller stamps a single-fire flag on success
+ * and only alerts on the FIRST failure, so this can never become per-cycle spam —
+ * which is the whole point, the live CAT bug alerted every single cycle.
+ *
+ * @param {Object} p
+ * @param {string} p.symbol
+ * @param {string} p.side
+ * @param {number} p.sharesTotal   — the whole position (1 for the CAT case)
+ * @param {number} p.entry
+ * @param {number} p.bePrice       — the break-even stop that was placed
+ * @param {number} [p.rsi]         — RSI(14) at the trigger bar
+ * @param {string} [p.triggerDate]
+ * @param {number} [p.origStop]    — the stop it moved FROM
+ * @param {boolean} p.stopPlaced   — false = the BE placement failed
+ * @param {string} [p.error]
+ * @param {boolean} [p.reprotected]
+ * @param {string} [p.mode]
+ */
+export async function alertTp1Unhalvable({
+  symbol, side, sharesTotal, entry, bePrice, rsi, triggerDate,
+  origStop, stopPlaced, error, reprotected, mode,
+}) {
+  const modeTag = formatModeTag(mode);
+  const dirWord = String(side || '').toLowerCase() === 'short' ? 'below' : 'above';
+  if (stopPlaced === false) {
+    const protLine = reprotected === true
+      ? `🛡️ Re-protected at the ORIGINAL stop${origStop != null ? ` $${Number(origStop).toFixed(2)}` : ''} — the position is NOT naked. The bot retries the break-even move next run.`
+      : '🚨 <b>RE-PROTECT ALSO FAILED — the position may be UNPROTECTED. CHECK ALPACA NOW.</b>';
+    return sendMessage([
+      `⚠️ <b>SID COULD NOT MOVE A STOP TO BREAK-EVEN</b> ${modeTag}`,
+      ``,
+      `<b>${escape(symbol)}</b> — ${String(side || '').toUpperCase()}${sharesTotal != null ? ` ${sharesTotal} sh` : ''}`,
+      `TP1 could not be halved (the position is too small to split), so the plan was to move the stop to break-even instead of selling.`,
+      ``,
+      `<b>Error:</b> ${escape(error)}`,
+      protLine,
+    ].filter(Boolean).join('\n'));
+  }
+  return sendMessage([
+    `🔒 <b>SID TP1 NOT HALVABLE — STOP MOVED TO BREAK-EVEN</b> ${modeTag}`,
+    ``,
+    `<b>${escape(symbol)}</b> — ${String(side || '').toUpperCase()}${sharesTotal != null ? ` ${sharesTotal} sh` : ''}`,
+    rsi != null ? `RSI(14) reached ${Number(rsi).toFixed(1)}${triggerDate ? ` on ${escape(triggerDate)}` : ''} — the TP1 trigger.` : '',
+    ``,
+    `<b>Nothing was sold.</b> A ${sharesTotal === 1 ? 'single-share' : 'position this size'} cannot be halved, so there is no 50% to bank.`,
+    origStop != null
+      ? `Stop moved <b>$${Number(origStop).toFixed(2)} → $${Number(bePrice).toFixed(2)}</b> (break-even, 1c ${dirWord} the $${Number(entry).toFixed(2)} entry) on the FULL position.`
+      : `Stop moved to <b>$${Number(bePrice).toFixed(2)}</b> (break-even) on the FULL position.`,
+    `The trade now runs on to TP2 (50-day / 200-day SMA) or exits at break-even.`,
+    ``,
+    `<i>TP1 does two jobs — bank half and de-risk. With one share only the de-risk is possible, so that is what the bot does. No P&amp;L was booked and no trade-log row was written, because there was no fill.</i>`,
+  ].filter(Boolean).join('\n'));
+}
+
 // ── v2.6.0 QUEUE-FOR-OPEN EXITS ─────────────────────────────────────────
 
 /**

@@ -12,9 +12,9 @@ There are TWO `SID/` folders on disk and they are NOT the same:
 | Path | What it is | git branch | Use? |
 |---|---|---|---|
 | `Trading Setup/SID/` (parent) | **Stale snapshot** — older v1.0 code | `claude/silly-robinson-abcf6c` | ❌ **DO NOT EDIT.** Anything here is out of date. |
-| `Trading Setup/SID/.claude/worktrees/silly-robinson-abcf6c/SID/` (worktree) | **LIVE main branch** — origin/main is **v2.6.0** (commit `cd7b99b6d`, 2026-10-24); the working tree carries the UNCOMMITTED **v2.6.1** on top | `main` | ✅ **All bot work goes here.** This is what GitHub Actions and the Railway service deploy. |
+| `Trading Setup/SID/.claude/worktrees/silly-robinson-abcf6c/SID/` (worktree) | **LIVE main branch** — origin/main is **v2.6.1** (commit `34d19b7b2`, 2026-10-24, "feat(sid): v2.6.1 — enter at the close; stop exits eating the entry budget"); the working tree carries the UNCOMMITTED **v2.6.2** on top | `main` | ✅ **All bot work goes here.** This is what GitHub Actions and the Railway service deploy. |
 
-**Verification:** `git worktree list` from the repo root shows the worktree at the path above is on `main`. **CORRECTED 2026-10-24 (v2.6.1 session):** this file previously said origin/main was v2.5.0 with v2.6.0 uncommitted — v2.6.0 HAS SINCE SHIPPED (**origin/main = v2.6.0, commit `cd7b99b6d`**, and the Railway service is live and pushing `SID railway run ...` commits). The working tree now carries the UNCOMMITTED **v2.6.1** on top. *When this file and the live code disagree, the live code wins — fix the file.* (Historical note: historical note: **v2.2.5** — TP1 cancel-first / held-shares fix + dashboard exit-target readout; entry is the v2.2.3 bar-by-bar arm replay, exits the v2.2.1 HYBRID model with the v2.2.5 broker-order fix) is in the worktree's `bot-sid.js`. The v2.2.3 ENTRY is validated at **73.9% WR / PF 3.19 / +$31,426** (tier1, 5y, $200 fixed risk) per `backtest-sid-bot-parity.py` (see `strategy-test-vault/bot-parity-experiment/`). *Historical provenance (do not treat as current-version markers):* entry rules were originally validated at **70.4% WR on the AUTO tier** per the Excel report at `~/Downloads/SID V2 Method Back Testing (tiered + filter subtotals)(1).xlsx`; the V2.1 exits were validated at **77.6% WR / PF 3.62** in `backtest-sid-v2.1.py`.
+**Verification:** `git worktree list` from the repo root shows the worktree at the path above is on `main`. **CORRECTED 2026-12-20 (v2.6.2 session): v2.6.1 HAS SHIPPED — origin/main = `34d19b7b2`, and the Railway cron service has been running 45-55 cycles/day against it.** Earlier correction kept for provenance — **CORRECTED 2026-10-24 (v2.6.1 session):** this file previously said origin/main was v2.5.0 with v2.6.0 uncommitted — v2.6.0 HAS SINCE SHIPPED (**origin/main = v2.6.0, commit `cd7b99b6d`**, and the Railway service is live and pushing `SID railway run ...` commits). The working tree now carries the UNCOMMITTED **v2.6.1** on top. *When this file and the live code disagree, the live code wins — fix the file.* (Historical note: historical note: **v2.2.5** — TP1 cancel-first / held-shares fix + dashboard exit-target readout; entry is the v2.2.3 bar-by-bar arm replay, exits the v2.2.1 HYBRID model with the v2.2.5 broker-order fix) is in the worktree's `bot-sid.js`. The v2.2.3 ENTRY is validated at **73.9% WR / PF 3.19 / +$31,426** (tier1, 5y, $200 fixed risk) per `backtest-sid-bot-parity.py` (see `strategy-test-vault/bot-parity-experiment/`). *Historical provenance (do not treat as current-version markers):* entry rules were originally validated at **70.4% WR on the AUTO tier** per the Excel report at `~/Downloads/SID V2 Method Back Testing (tiered + filter subtotals)(1).xlsx`; the V2.1 exits were validated at **77.6% WR / PF 3.62** in `backtest-sid-v2.1.py`.
 
 **Rule of thumb before editing anything:**
 1. Run `git status` to confirm which branch you're on.
@@ -2709,6 +2709,243 @@ No Pine change (the visualiser is signal-level and no signal rule moved).
 - Untracked cruft still in the worktree: `SID/strategy-updates.json.tmp.37284.*`, `SID/__pycache__/`,
   a dozen untracked `backtest-v2.1-validation-report-*.{json,csv}`, `SID/scripts/*.py` one-offs,
   `docs/sid-scanner-preview.html`. Not touched; worth a housekeeping sweep.
+
+---
+
+### TP1 ON A POSITION TOO SMALL TO HALVE (v2.6.2, 2026-12-20) - WORKING TREE, NOT COMMITTED
+
+**Status: WORKING TREE ONLY - nothing committed or pushed (per brief). NO order was submitted,
+cancelled or modified; every broker call was a read-only GET (`/v2/clock`, `/v2/positions`,
+`/v2/orders?status=open`).** SID-owned files only, plus the root `CLAUDE.md` index + cross-cutting
+lessons. **NO canon rule change** - RSI 30/70, RSI(3), MACD alignment, the weekly gates, the 45/55
+no-go zones, **the RSI-50 TP1 trigger AND the 50% TP1 portion itself**, TP2 SMA50/200/BE/timeout, the
+14-day earnings + PPI blackouts, the AUTO/HUMAN tiers, the 5-concurrent cap and `entry = close` are
+byte-for-byte unchanged. Asserted by test group V (18 checks on the live source + CONFIG), including
+V17 "no minimum share count was introduced" and V18 "calcPositionSize untouched".
+
+#### THE LIVE BUG (it was live and costing protection while this was written)
+
+CAT, **1 share, entry $548.38, opened 2026-11-23**, +$22.73 (+4.15%). RSI(14) reached 50 on
+2026-12-18 and the TP1 partial then failed on EVERY cycle:
+
+```
+{"kind":"tp1_close_fail","symbol":"CAT",
+ "error":"Partial qty 1 >= total 1 — use closePosition() for full closes","reprotected":true}
+```
+at **17:01, 17:15, 17:32, 17:45 UTC** on 18 Dec. `bot-sid.js` Branch A computed
+`Math.max(1, Math.floor(1 * 0.50))` = `Math.max(1, 0)` = **1** = the whole position, and
+`alpaca-executor.js:343` correctly refuses it (`if (qty >= sharesTotal) throw`). **TP1 could never
+fire on a 1-share position.**
+
+**Two consequences, and the SECOND is the one that mattered:**
+1. **Churn** - each failure cancelled the resting stop and re-placed it. Confirmed by the live
+   broker: the resting stop's `client_order_id` on 2026-12-20 was
+   `SID-CAT-20261118-long-stop-1797616889616`, submitted **18:01:29Z**, i.e. re-placed by
+   `maintainV2_2BrokerOrders` AFTER the 17:45 failure's `-restop`. **Why it alternated:** the
+   fail path re-protects with `placeStop(..., 'restop')` -> `...-long-restop-<ts>`, and
+   `findOpenOrder(sym,'-stop')`'s regex is `-stop(-\d+)?$`, which does **NOT** match
+   `-restop-<ts>` (no hyphen directly before `stop`). So maintain saw "no existing stop",
+   cancelled the tracked id and placed a fresh `-stop-<ts>`, and the next TP1 failure replaced
+   it with a `-restop` again. ~8 cancel/replace orders in one day, each a brief naked gap.
+2. **THE STOP NEVER MIGRATED TO BREAK-EVEN.** CAT's stop was still the ORIGINAL **$508** against a
+   **$548.38** entry, so the whole +$22.73 was unprotected and a retrace would have booked a
+   ~$40 loss on a trade that had already earned its break-even.
+
+**The position was NOT over-risked - it was UNDER-sized.** 1 share risks ~$40 against a ~$105
+budget; the binding constraint was the **10% position cap** ($1,057 cap / $548 = 1 share), not the
+risk budget. **Alan explicitly REJECTED forcing a minimum share count** (2 x a ~$1,000 share is
+~19% of a $10.5K account, nearly double the cap). `calcPositionSize` and `maxPositionPct` are
+untouched.
+
+#### THE DECISION (Alan's, and the reasoning is the design)
+
+**"When TP1 cannot halve a position, do not sell anything: move the stop to break-even and let the
+position run to TP2."** TP1 does two jobs - bank half and de-risk - and with one share you cannot do
+the first but you can absolutely do the second.
+
+#### FOUR SITES ROUNDED THE SAME QUANTITY THREE DIFFERENT WAYS
+
+| Site (pre-v2.6.2 line) | Expression | On 1 share | What it would have done |
+|---|---|---|---|
+| `maintainV2_2BrokerOrders` short runner-stop (`:1445`) | `Math.floor` | **0** | runner = full -> full-size stop (accidentally right) |
+| `maintainV2_2BrokerOrders` short TP1 OCO (`:1539`) | `Math.floor` | **0** | guarded by `tp1Qty < 1` -> no OCO at all, so a 1-share SHORT had **no TP1 behaviour whatsoever** |
+| `checkPositions` Branch A (`:3157`) | `Math.max(1, Math.floor(...))` | **1** | **the CAT refusal** |
+| `run()` v2.2 TP1 fill detection (`:3821`) | `Math.floor` | **0**, tolerance `max(1, 0)` = 1 | a 1-share delta would have been **mis-detected as a TP1 fill** and stamped a phantom `tp1_pnl` |
+
+All four now call **`tp1SplitFor(sharesTotal, portion = CONFIG.tp1Portion)`**, which returns
+`{sharesTotal, qty, runnerShares, usable, reason}`. **USABLE means `qty >= 1` AND `qty < sharesTotal`** -
+both degenerate ends, not just "=== 1 share". `manual-trade.js` imports the same helper (it keeps its
+FAIL-FAST bail: it is a human-driven one-shot that writes NO managed position, so refusing before any
+order is sent is correct there). `breakEvenStopPrice(pos)` was **extracted verbatim** from Branch A so
+the new path cannot invent a convention: long = entry + 1c, short = entry - 1c, after cent rounding
+(CAT 548.38 -> **548.39**; IBM 217.23 -> 217.24 matches the live record; PYPL 41.395 -> 41.41 matches
+the v2.2.5 write-up).
+
+#### WHAT THE NEW PATH DOES (`skipTp1MigrateToBreakEven`)
+
+Gated by `shouldSkipTp1AsUnhalvable(pos)` AND the canon RSI-50 trigger AND `CONFIG.useDynamicTp`.
+- **Sells NOTHING.** No `closePartial`, no `closePosition`, no queued exit.
+- Cancel-first, **mirroring v2.2.5/v2.2.6** because REPLACING a stop hits the same held-shares trap:
+  cancel the TRACKED `brokerStopOrderId` (robust to `-restop-<ts>`, which the suffix scan misses) ->
+  `findOpenOrder('-stop')` -> `cancelAllOpenOrders(symbol)` -> `waitForNoOpenOrders` -> place the BE
+  stop on the **FULL** size. **This is the 5th cancel-first sweep in the file** (pinned exactly by
+  test X13; the v2.6.0 suite's K9 count went `=== 4` -> `>= 4` for that reason).
+- **IDEMPOTENT:** a stop already resting at BE for the full qty is **adopted, not re-placed** (covers a
+  crash between the order and the state save).
+- **On a placement failure:** re-protect at the ORIGINAL stop, log `tp1_unhalvable_be_fail`, alert on
+  the FIRST failure only (`pos.tp1_unhalvable_attempts === 1`), do **NOT** stamp the flag, retry next
+  cycle. An unprotected position is worse than one more attempt - but the alert can never become the
+  per-cycle spam this release exists to kill.
+- **Works with the market CLOSED** (there is no sale to queue, and `placeStop` has no market-hours
+  guard) - so the de-risk does not wait for the next open.
+
+**Stamped state:** `tp1_hit:true`, `tp1_shares:0`, `tp1_pnl:0`, `tp1_price:null`,
+`tp1_reason:'rsi50_unhalvable'`, `tp1_pnl_source:'none'`, `tp1_skipped_unhalvable:true`,
+`tp1_skipped_reason:'rounds_to_zero'`, `shares_remaining` = the FULL size, `stopLoss` = BE.
+**No `trades-sid.csv` row** (there was no fill - which also keeps it out of v2.6.1's entry counter by
+construction) and **no closed record / no ledger write**.
+
+#### WHY `tp1_hit` IS SET - THE AUDIT THAT MADE IT SAFE
+
+`tp1_hit` is the **Branch A / Branch B router**. Leaving it false would trap the position in Branch A
+forever: it could then only ever exit on a stop, **never via the TP2 SMA50/200 path**, which is
+exactly where Alan wants it to run. Every consumer was checked against a zero-value leg:
+
+| Consumer | Behaviour with a skipped TP1 |
+|---|---|
+| `deriveLedger` | adds `tp1_pnl` while open; 0 adds nothing - **and now returns early on the flag explicitly** (test F2 plants a non-zero `tp1_pnl` and proves the guard, not the arithmetic) |
+| `recordExternalClose` | `includeTp1Leg` required `tp1LegPnl !== 0` already; **the flag is now an explicit term too** |
+| `checkPositions` Branch B | `totalPnl = (tp1_pnl \|\| 0) + tp2Pnl` = the single real leg. **`combinedSource` now follows TP2 alone** - otherwise the phantom `'none'` source downgraded a genuine fill to `'estimate'` |
+| `bookQueuedExitFill` (full) | **the same two fixes** - this is the queued-exit twin and it had the identical `combinedSource` flaw |
+| `maintainV2_2BrokerOrders` | `tp1_hit` ⇒ expected stop = `entry` on `shares_remaining`; we placed `entry + 1c` on the full size, and the drift tolerance is **$0.05**, so it leaves it alone. **No churn.** |
+| `run()` v2.2 TP1 fill detection | requires `!tp1_hit` **and now `liveSplit.usable`** - a share delta on an unhalvable position can never be mis-read as a TP1 fill |
+| dashboard open-position card | would have said **"TP1 · RSI 50: BANKED"**. Now reads `N/A · TOO SMALL TO HALVE -> STOP AT BE` (amber). |
+
+**One routing change:** a v2.2 **SHORT** whose split is unusable is now let through Branch A for the
+de-risk ONLY (`if (posIsV2_2 && pos.side === 'short' && !unhalvableTp1Due) continue;`). It never had a
+resting TP1 OCO to fill, so Branch A was the only place its de-risk could ever happen. Every halvable
+short still skips Branch A byte-for-byte as before.
+
+#### !! WHAT WILL ACTUALLY HAPPEN TO CAT - THE BRIEF'S PREMISE WAS WRONG
+
+The brief said "on the first run after deploy, CAT's stop should move to break-even." **It will not,
+not on the first run, and the reason is worth knowing.** Replaying the bot's OWN `calcRSI` over CAT's
+real Yahoo bars on 2026-12-20:
+
+| Date | Close | RSI(14) |
+|---|---|---|
+| 2026-12-16 | 544.63 | 41.27 |
+| 2026-12-17 | 569.64 | 48.52 |
+| **2026-12-18 (final close)** | **571.11** | **48.91 - BELOW 50** |
+
+**CAT's RSI never closed above 50.** It crossed 50 only on the **intraday, still-forming** 18-Dec bar
+(Yahoo's daily bar updates live; CAT printed a 579.72 high), which is why the failures ran 17:01-17:45
+and then **stopped by 18:01** as price fell back to 571.11. `rsiTargetPrice(closes,14,50)` says CAT must
+print **~$574.94** for RSI(14) to reach 50 again.
+
+**So on the first run after deploy:** `checkPositions` walks CAT's bars, finds no bar with RSI >= 50,
+prints `still open (RSI 48.9, waiting for RSI 50)` and does nothing. **The churn stops anyway**,
+because the TP1 trigger is not armed. **The break-even migration fires on the first cycle where the
+bar being evaluated has RSI(14) >= 50** - i.e. the moment CAT trades at/above ~$575 (very reachable;
+it was $579.72 two days earlier). At that moment: stop **508 -> 548.39**, nothing sold, nothing
+booked, one Telegram message, and the position runs on to TP2 (SMA50 is $617.42 and falling, SMA200
+$785.95).
+
+**Related finding, NOT fixed here:** that sequence proves **exits are evaluated against an UNFINISHED
+daily bar** on every in-session cycle (the Railway runner's close-window discipline is v2.6.1's
+ENTRY-only). CAT's TP1 "fired" off an intraday RSI that the close then un-did. For a halvable
+position that would have **banked a real TP1 half at a price the daily close never confirmed.** That
+is a strategy-fidelity question (TP1 is defined on the daily RSI, and v2.1's model is close-based for
+longs) and needs Alan's call - it is NOT in this brief. Candidate v2.6.3.
+
+#### TESTED - `tests/v2.6.2-unhalvable-tp1.test.mjs`, 167 checks, 167 PASS
+
+Plus **`tests/v2.5.0-pnl-booking.test.mjs` 103/103**, **`v2.6.0-queue-for-open.test.mjs` 217/217** and
+**`v2.6.1-close-window.test.mjs` 167/167`**. **654 checks total.** Sandboxed (`SID/_v262_sandbox/`,
+removed on exit, Z1 asserts it; Z2 re-reads the REAL `open-positions-sid.json` and proves the live CAT
+record was never touched). NO network, NO broker calls.
+
+Groups: **V** version + canon (18) | **W** the regression witness (16) | **A** `tp1SplitFor` incl.
+brute-forced invariants over 1..200 shares (16) | **B** the gate (8) | **C** `breakEvenStopPrice` vs
+the live records (7) | **D** THE SHIPPED HANDLER driven against a real executor + mock broker - CAT,
+short, market-closed, placement-failure, dry-run and idempotent-adoption (42) | **E** the 2-share
+BOUNDARY still taking a normal TP1, driven through the real `closePartial` (8) | **F** accounting: the
+ledger, `recordExternalClose`, and a TP2 close producing a correct SINGLE-LEG record (16) | **X**
+wiring on the live source (19) | **S** the ship-check asserted (10) | **M** segregation (3) | **Z** (2).
+
+**REGRESSION WITNESSES (the point of the suite):**
+- **W1-W9:** the pre-fix arithmetic is re-implemented (`Math.max(1, Math.floor(total * 0.50))` -> **1**)
+  and fed to the REAL `AlpacaExecutor.closePartial` on the REAL CAT record with the market OPEN. It
+  throws, and the message is asserted **character-for-character** against the live log string. Then:
+  no close order reached the broker, `stopLoss` is **still 508**, `tp1_hit` is still false, and the
+  catch block's re-protect puts the stop back at **$508, not break-even** - with W9 proving the
+  re-placed id is a `-restop-<ts>` that `findOpenOrder` cannot see.
+- **W10-W12:** four pre-fix cycles produce **4 cancels + 4 replacements**, every one of them at $508,
+  with the position still unprotected above entry - the churn, measured.
+- **W13-W15:** the committed `sid-log.json` really does carry those four rows with that exact string.
+- **D20/D21:** after the fix, a re-entrant call **adopts** the resting BE stop - **1 cancel + 1 place
+  in total, forever.** The churn is dead.
+
+**HONEST LIMITATIONS - say these out loud:**
+- **`checkPositions` is still not executed end-to-end** (it needs network candle data and a live
+  executor), so Branch A's wiring is asserted by regex on comment-stripped source (group X), exactly
+  as v2.6.0 group K and v2.6.1 U12-U14 did. The HANDLER itself is driven for real.
+- The mock broker's `insufficient qty` / uniqueness rules are modelled on observed live errors, not
+  guaranteed identical to Alpaca.
+- **Nothing has been exercised against the live broker**, and CAT's RSI is currently below 50, so the
+  first real canary may be days away. Success looks like: a `tp1_skipped_unhalvable` row in
+  `sid-log.json`, the "TP1 NOT HALVABLE - STOP MOVED TO BREAK-EVEN" Telegram message, CAT's resting
+  stop at **$548.39** on Alpaca, and **no `tp1_close_fail` ever again**.
+- **The v2.5.0 suite was ALREADY RED at HEAD** (95/101) before this release touched anything - group E
+  read the whole live `closed-positions-sid.json` and the file has grown from 16 records to 25. Proven
+  by running the HEAD sources in a throwaway copy. The group is now scoped by `closeDate <= 2026-10-18`
+  (the historic arithmetic still ties to +$543.94 exactly) and the frozen ledger totals were replaced
+  by the derived-ledger invariant. See the root `CLAUDE.md` lesson.
+
+**Runtime proof (`node --check` is not enough):** a real ESM `import()` of `bot-sid.js` reports
+`BOT_VERSION = v2.6.2` with every new + pre-existing export resolving, and
+`node railway-sid-runner.js --version` -> `SID Railway cron runner v2.6.2`, exit 0.
+
+#### SHIP-CHECK DONE (v2.6.2, FIX)
+
+`BOT_VERSION` v2.6.2 + detailed history one-liner (v2.6.1's demoted to a comment); new exports
+(`tp1SplitFor`, `breakEvenStopPrice`, `shouldSkipTp1AsUnhalvable`, `skipTp1MigrateToBreakEven`); new
+`telegram-alerts.js` `alertTp1Unhalvable` (success + failure variants, de-duped);
+`RUNNER_VERSION` v2.6.2 (lockstep - both older suites assert `RUNNER_VERSION === BOT_VERSION`);
+`sid-dashboard.js` `STRATEGY_VERSION='2.6.2'` + banner / brand-sub / perf-note markers **+ the
+position card no longer says "BANKED" for a skipped TP1**; `strategy-updates.json` new **FIX** entry at
+top (count auto 31 -> **32**, derived from array length in both the tab badge and the panel title);
+`SID-README.md` current-version line (v2.6.1 folded into a `<details>`) + a v2.6.2 history row + a
+Files-table row for the new suite; root `CLAUDE.md` index row -> v2.6.2 **and two new cross-cutting
+lessons**; this append. `docs/sid/index.html` is BUILD OUTPUT - left to `sid-dashboard.yml`. No Pine
+change (the visualiser is signal-level and no signal rule moved).
+
+#### QUEUED / NOT DONE
+
+- **NOTHING COMMITTED OR PUSHED** - returned for Alan's review (per brief). If approved, push via the
+  standard protocol (fetch -> pull --rebase --autostash -> push; never without approval).
+- **!! `XLE` (17 sh, opened 2026-12-18) has `brokerStopOrderId: null`** and no `pdt_safe` flag, so
+  `isV2_2Position()` is FALSE and `maintainV2_2BrokerOrders` never runs for it: **there is no resting
+  stop at the broker for XLE** (confirmed - the only open order on the account is CAT's). It is
+  protected ONLY by the daily-poll stop simulation in Branch A. Either the entry-time stop placement
+  failed silently or the entry took a no-stop path. **Needs its own brief** - not touched here.
+- **!! `SID_MAX_PER_DAY=1` and `SID_MAX_POSITIONS=3` are still set in the local `.env`.** v2.6.1's
+  deploy action (delete `SID_MAX_PER_DAY` wherever it is set) was never done locally, and
+  `SID_MAX_POSITIONS=3` silently overrides the canon 5-concurrent cap. I cannot read GitHub Secrets /
+  Railway variables to check the cloud. The new suite `delete`s both so the shipped defaults are what
+  is under test.
+- **A post-v2.5.0 record carries `pnl_source:'estimate'`** - GOOG, closed 2026-11-25, -$53.34. v2.5.0's
+  stated invariant is "no close path leaves `'estimate'` when a real fill exists", so this is worth a
+  look. Flagged in the v2.5.0 suite (E12b) rather than absorbed.
+- **Exits are judged on an UNFINISHED daily bar** - see the CAT section above. Candidate v2.6.3, needs
+  Alan's decision.
+- Branch B's latent TP1 double-count (carried from v2.6.0/v2.6.1) is **still** unfixed for the
+  *halvable* case: `totalPnl = pos.tp1_pnl + tp2Pnl` with no `tp1LegAlreadyInClosedRecords` guard.
+  v2.6.2 only added the `tp1_skipped_unhalvable` term. Still needs approval + its own witness.
+- The stop path still does not append to `trades-sid.csv` (carried from v2.5.0).
+- `sid-account.json` `reconciledAt` still says 2026-07-17.
+- Untracked cruft unchanged, plus `SID/_v262_prestate/` was created and REMOVED during this session
+  (it was the HEAD-source copy used to prove the v2.5.0 suite was already red). Verify it is gone.
 ---
 
 ## See also

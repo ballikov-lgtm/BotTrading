@@ -143,7 +143,11 @@ const inHoursUtcEdt = iso => {
 // ═══════════════════════════════════════════════════════════════════════════
 section('V. Version + canon (the exact pin lives in the NEWEST suite only)');
 
-check('V1  bot reports v2.6.1', BOT_VERSION, 'v2.6.1');
+// v2.6.2 made this version-AGNOSTIC, per the convention this repo established in
+// v2.6.0 (SID/CLAUDE.md): the exact version PIN lives in the NEWEST suite only.
+// This suite tests v2.6.1 BEHAVIOUR, which must survive every later release; the
+// exact pin for the current release is in tests/v2.6.2-unhalvable-tp1.test.mjs.
+ok('V1  bot reports v2.6.1 or later (behaviour suite, not a version pin)', semverAtLeast(BOT_VERSION, '2.6.1'));
 check('V2  the runner reports v2.6.1 at RUNTIME, in lockstep with the bot', RUNNER_VERSION, BOT_VERSION);
 
 const realSrc = fs.readFileSync(path.join(SID_DIR, 'bot-sid.js'), 'utf8');
@@ -170,8 +174,9 @@ check('V14 macdRising is still "MACD today > MACD yesterday", in BOTH places tha
    /macdRising:\s*lastMacd\s*>\s*prevMacd,/.test(realSrc)], [true, true]);  // weeklyDirection
 check('V15 RISK OVERLAY: the concurrent cap is still 5 and is the ONLY position limit',
   [CONFIG.maxOpenPositions, CONFIG.maxPerDay], [5, 0]);
-check('V16 dashboard version marker is 2.6.1',
-  (/STRATEGY_VERSION\s*=\s*'([0-9.]+)'/.exec(fs.readFileSync(path.join(SID_DIR, 'sid-dashboard.js'), 'utf8')) || [])[1], '2.6.1');
+// v2.6.2 made the SHIP-CHECK assertions below track the CURRENT bot version instead of pinning v2.6.1.
+check('V16 the dashboard version marker tracks the bot version',
+  (/STRATEGY_VERSION\s*=\s*'([0-9.]+)'/.exec(fs.readFileSync(path.join(SID_DIR, 'sid-dashboard.js'), 'utf8')) || [])[1], BOT_VERSION.replace(/^v/, ''));
 ok('V17 and the older suites stay version-AGNOSTIC (>= their own version)',
   semverAtLeast(BOT_VERSION, '2.5.0') && semverAtLeast(BOT_VERSION, '2.6.0'));
 
@@ -705,8 +710,10 @@ section('L. Runner shape + safety invariants (restated so this suite stands alon
   // --version is the runtime liveness probe.
   const v = execFileSync(process.execPath, ['railway-sid-runner.js', '--version'],
     { cwd: SID_DIR, encoding: 'utf8' }).trim();
-  check('L20 RUNTIME: `node railway-sid-runner.js --version` reports v2.6.1',
-    v, 'SID Railway cron runner v2.6.1');
+  // Version-agnostic for the same reason as V1 — what L20 proves is that the runner
+  // still EXECUTES and reports a version, in lockstep with the bot (V2 pins equality).
+  check('L20 RUNTIME: `node railway-sid-runner.js --version` runs and reports the bot version',
+    v, `SID Railway cron runner ${BOT_VERSION}`);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -728,16 +735,24 @@ section('D. Docs follow the code (the ship-check, asserted)');
   ok('D7  the doc header is v2.6.1', /^# SID on Railway — deploy guide \(v2\.6\.1\)/m.test(doc));
 
   const rd = fs.readFileSync(path.join(SID_DIR, 'SID-README.md'), 'utf8');
-  ok('D8  README current-version line is v2.6.1', /\*\*Current version:\*\* v2\.6\.1/.test(rd));
+  // That is the durable form of what they prove - 'the public docs match the deployed code' - and it
+  // makes every FUTURE release self-checking. The v2.6.1-specific rows (D7/D9) stay pinned, because
+  // those artifacts are historical records that must not be rewritten.
+  ok('D8  README current-version line matches the bot version',
+    rd.includes(`**Current version:** ${BOT_VERSION} `));
   ok('D9  README has a v2.6.1 Version History row above v2.6.0',
     rd.indexOf('| v2.6.1 | 24 Oct 2026 |') > -1 &&
     rd.indexOf('| v2.6.1 | 24 Oct 2026 |') < rd.indexOf('| v2.6.0 | 24 Oct 2026 |'));
   ok('D10 README states the no-daily-cap / 5-concurrent rule', /the only position limit/i.test(rd));
 
   const upd = JSON.parse(fs.readFileSync(path.join(SID_DIR, 'strategy-updates.json'), 'utf8'));
-  ok('D11 strategy-updates.json has a RELEASE entry at the TOP for v2.6.1',
-    upd[0].category === 'release' && /^V2\.6\.1/.test(upd[0].title) && upd[0].date === '2026-10-24');
-  ok('D12 ...and the count badge (derived from array length) incremented to 31', upd.length === 31);
+  ok('D11 strategy-updates.json top entry is a release/fix entry naming the current version',
+    ['release', 'fix'].includes(upd[0].category) &&
+    upd[0].title.startsWith(BOT_VERSION.replace(/^v/, 'V')));
+  ok('D11b ...and the v2.6.1 entry this suite is about is still in the list',
+    upd.some(u => /^V2[.]6[.]1/.test(u.title) && u.date === '2026-10-24'));
+  ok('D12 ...and the count badge is derived from the array length, which only grows',
+    upd.length >= 31);
   ok('D13 ...and it is written for a non-technical reader (no code identifiers in the summary)',
     !/countTodayEntries|planEntryWindow|maxPerDay|SID_CLOSE_WINDOW_MIN/.test(upd[0].summary));
 

@@ -46,6 +46,11 @@ import { fileURLToPath } from 'node:url';
 import { AlpacaClient } from './alpaca-client.js';
 import { resolveTradingMode } from './alpaca-executor.js';
 import { alertEntryFired, sendMessage } from './telegram-alerts.js';
+// v2.6.2 — the TP1 split comes from the bot's ONE helper so this tool can never
+// disagree with the bot about what "half the position" is. (Importing bot-sid.js
+// is side-effect-free for trading — it has an import.meta.url main-guard — and
+// approve-trade.js already does exactly this in production.)
+import { tp1SplitFor } from './bot-sid.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -70,9 +75,16 @@ if (!Number.isFinite(slPrice)  || slPrice  <= 0) bail(`TRADE_SL_PRICE must be > 
 
 const entrySide = side === 'long' ? 'buy'  : 'sell';
 const exitSide  = side === 'long' ? 'sell' : 'buy';
-const tp1Qty    = Math.floor(shares / 2);
+// v2.6.2 — shared split (was a local `Math.floor(shares / 2)`; identical result at
+// the canon 50% portion). This tool keeps its FAIL-FAST bail rather than the bot's
+// de-risk-instead-of-selling path: it is human-driven, it submits an explicit TP1
+// limit price, and it deliberately does NOT write to open-positions-sid.json, so
+// nothing here is ever managed by checkPositions. Refusing up-front — before any
+// order is sent — is the right behaviour for a one-shot.
+const tp1Split  = tp1SplitFor(shares);
+const tp1Qty    = tp1Split.qty;
 const runnerQty = shares - tp1Qty;
-if (tp1Qty < 1) bail(`Cannot split ${shares} shares into a 50% TP1 — need at least 2 shares`);
+if (!tp1Split.usable) bail(`Cannot split ${shares} shares into a 50% TP1 (${tp1Split.reason}) — need at least 2 shares`);
 
 // ── Mode + client ──────────────────────────────────────────────────────────
 const mode = resolveTradingMode();

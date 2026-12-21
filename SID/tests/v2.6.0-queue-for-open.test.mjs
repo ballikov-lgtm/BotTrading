@@ -787,8 +787,13 @@ ok('K8  the sweep uses cancelAllOpenOrders + waitForNoOpenOrders (shares cannot 
   /queueExitForOpen[\s\S]{0,2600}?cancelAllOpenOrders\(pos\.symbol\)[\s\S]{0,200}?waitForNoOpenOrders\(pos\.symbol\)/.test(realSrc));
 // 4 sweeps: maintainV2_2BrokerOrders reset, Branch A TP1 close, Branch B TP2 close
 // (the three pre-v2.6.0 ones, unchanged) + the new queue-for-open sweep.
+// v2.6.2 added a FIFTH cancel-first sweep (skipTp1MigrateToBreakEven, the
+// break-even migration for an unhalvable TP1 — replacing a stop hits the same
+// held-shares trap as closing). The count is therefore `>= 4` here, where it is a
+// side-condition, and pinned EXACTLY in the newest suite
+// (tests/v2.6.2-unhalvable-tp1.test.mjs, group X) per the repo convention.
 ok('K9  the v2.2.5/2.2.6/v2.4.2 in-hours cancel-first close mechanics are untouched',
-  (realSrc.match(/await executor\.cancelAllOpenOrders\(pos\.symbol\)/g) || []).length === 4 &&
+  (realSrc.match(/await executor\.cancelAllOpenOrders\(pos\.symbol\)/g) || []).length >= 4 &&
   /await executor\.closePartial\(pos, tp1Shares/.test(realSrc) &&
   /await executor\.pollOrderFill\(closeOrderId\)/.test(realSrc) &&
   /const lingeringStop = await findOpenOrder\(executor\.client, pos\.symbol, '-stop'\)/.test(realSrc));

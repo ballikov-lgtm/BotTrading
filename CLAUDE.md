@@ -14,7 +14,7 @@ This file is a **searchable index of every strategy in this codebase**. Its job 
 
 | Strategy | Style | Timeframe | Assets | Best in market | Exchange | Status | Bot file | Deep context |
 |----------|-------|-----------|--------|----------------|----------|--------|----------|---------------|
-| **SID** | SWING | Daily | US stocks & ETFs | Mean-reversion (RSI extremes) | Alpaca | **LIVE PAPER** (v2.6.0 deployed; **v2.6.1** in review) | `SID/bot-sid.js` | [`SID/CLAUDE.md`](SID/CLAUDE.md) |
+| **SID** | SWING | Daily | US stocks & ETFs | Mean-reversion (RSI extremes) | Alpaca | **LIVE PAPER** (v2.6.1 deployed; **v2.6.2** in review) | `SID/bot-sid.js` | [`SID/CLAUDE.md`](SID/CLAUDE.md) |
 | **Ironclad** | SWING | Daily + 15m | Crypto + stocks + commodities | Trending | BitGet (3× futures) | **PAUSED** (being replaced by C.A.T.S.) | `bot-ironclad.js` | [`IRONCLAD-MEMORY.md`](IRONCLAD-MEMORY.md) |
 | **VWAP Scalper** | SCALP | 4h | Crypto | Ranging / choppy | BitGet | **LIVE PAPER** | `bot.js` | [`VWAP-MEMORY.md`](VWAP-MEMORY.md) |
 | **C.A.T.S.** | SCALP / short swing | 1H | Crypto | TBD (S&D levels-based design in progress) | BitGet | **ALPHA** (Pine visualiser built; bot TBD) | `bot-cats.js` (TBD) | [`CATS-MEMORY.md`](CATS-MEMORY.md) |
@@ -268,6 +268,42 @@ day's entry allowance** and the bot stopped looking for new trades. It did this 
 - **An unverified cap is a silent strategy change.** SID's 1-entry-per-day default was never in the
   validated backtest (which has no caps at all) and nobody had written down that it diverged. If a
   live limit is not in the backtest, say so in the memory file and say WHY it is there.
+
+### A derived quantity must be valid at BOTH ends of its range, and come from ONE helper
+
+Earned on SID v2.6.2 (2026-12-20). "Sell 50% of the position" is fine until the position is
+ONE share: `Math.floor(1 × 0.50)` is **0** (an unsubmittable order) and `Math.max(1, …)` is
+**the whole position** (which the broker refuses as "not a partial"). SID had **three different
+roundings of the same quantity** across four call sites, so one site failed one way, two failed
+the other, and a fourth would have mis-detected a fill. A 1-share position therefore could
+never take its first profit target — for weeks, in live paper.
+
+- **Ask what the quantity means at the EXTREMES of its input**, not just the typical case. A
+  fraction of a small integer is the classic one; so is anything with `Math.floor`/`Math.max`
+  wrapped around it to "make it safe".
+- **One helper, every call site, returning `usable` as well as the number.** A boolean the
+  callers must consult is better than each caller inventing its own guard, and it gives the test
+  suite a single thing to exhaust over 1..N.
+- **When the degenerate case appears, ask what the step was FOR.** SID's TP1 does two jobs —
+  bank half and de-risk. One share can't do the first but can absolutely do the second, so the
+  fix is "move the stop to break-even and sell nothing", not "refuse" and not "force a bigger
+  position" (which would have breached the 10% position cap).
+- **A deterministically failing operation that is retried every cycle is not just noise.** Each
+  CAT retry cancelled and re-placed the resting stop (8 orders in one day) — brief unprotected
+  gaps, and the real loss was that the de-risk never happened. **Grep the live log for the same
+  error repeating at the cycle cadence; that shape is always a bug.**
+
+### A test pinned to a DATA SNAPSHOT goes red the moment the bot trades again
+
+Also v2.6.2. The v2.5.0 suite asserted "16 paper records summing to +$543.94" by reading the
+whole live `closed-positions-sid.json`. It was **already red at HEAD** (6 failures) before this
+release touched anything, purely because the bot had since closed 9 more trades — so the brief's
+"keep the suite green" could not be honoured as written, and nobody had noticed the suite had
+been failing since October. Fix the SHAPE, not the number: address the snapshot by date
+(`closeDate <= '2026-10-18'`) so the historic arithmetic is asserted forever, and replace the
+frozen ledger totals with the **invariant the release actually shipped** (ledger == the sum
+re-derived from the records). **Before claiming a suite is green, run it on HEAD first** —
+otherwise you inherit someone else's red and report it as your own.
 
 ### Verify a brief's numbers against the live code before building on them
 
