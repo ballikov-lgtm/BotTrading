@@ -1,5 +1,20 @@
 [
   {
+    "timestamp": "2026-12-21T14:45:46.332Z",
+    "kind": "tp1_skipped_unhalvable",
+    "symbol": "CAT",
+    "side": "long",
+    "sharesTotal": 1,
+    "reason": "rounds_to_zero",
+    "rsi": 50.9,
+    "triggerDate": "2026-12-21",
+    "bePrice": 548.39,
+    "origStop": 508,
+    "stopOrderId": "6f56c3b5-930c-4aa5-9e7d-380a0d518e40",
+    "shares_sold": 0,
+    "pnl_booked": 0
+  },
+  {
     "timestamp": "2026-12-18T22:22:28.926Z",
     "symbol": "XOM",
     "signal": null,
@@ -3006,12 +3021,6 @@
   {
     "timestamp": "2026-12-17T22:25:03.009Z",
     "symbol": "KOLD",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
-  },
-  {
-    "timestamp": "2026-12-17T22:25:02.605Z",
-    "symbol": "KHC",
     "signal": null,
     "reason": "No RSI/MACD entry alignment"
   }
