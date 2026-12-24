@@ -1,11 +1,11 @@
 {
-  "scanDate": "2026-12-24T19:21:55.773Z",
+  "scanDate": "2026-12-24T22:10:21.826Z",
   "scannerVersion": "1.0",
   "strategyVersion": "1.1",
   "watchlistVersion": "4.1",
   "tickersScanned": 112,
   "tickersWithError": 1,
-  "elapsedMs": 284012,
+  "elapsedMs": 337906,
   "scoreWeights": {
     "weeklyTrendDirection": 20,
     "weeklyAdxHealthyBand": 20,
@@ -30,7 +30,7 @@
       "rsi": 23.8,
       "macdDirection": "rising",
       "weeklyAdx": 27.1,
-      "choppinessIdx": 30.2,
+      "choppinessIdx": 30.1,
       "daysToEarnings": null,
       "earningsBlackout": false,
       "lastClose": 4.789999961853027,
@@ -108,7 +108,7 @@
       "rsi": 65.1,
       "macdDirection": "rising",
       "weeklyAdx": 14.6,
-      "choppinessIdx": 44.3,
+      "choppinessIdx": 44.4,
       "daysToEarnings": null,
       "earningsBlackout": false,
       "lastClose": 211.3800048828125,
@@ -116,7 +116,7 @@
       "dailySma200": 195.12,
       "rsi50Target": 202.15,
       "note": null,
-      "transitionedFrom": "IDLE"
+      "transitionedFrom": null
     },
     {
       "symbol": "AVGO",
@@ -142,7 +142,7 @@
       "dailySma200": 369.38,
       "rsi50Target": 355.39,
       "note": null,
-      "transitionedFrom": "IDLE"
+      "transitionedFrom": null
     },
     {
       "symbol": "PLTR",
@@ -223,32 +223,6 @@
       "transitionedFrom": null
     },
     {
-      "symbol": "XLRE",
-      "status": "APPROACHING_SHORT",
-      "direction": null,
-      "score": 71,
-      "scoreBreakdown": {
-        "weeklyTrendDirection": 14,
-        "weeklyAdxHealthyBand": 17.5,
-        "dailyChoppinessLow": 2.5,
-        "historicalExtremes": 16.7,
-        "meanReversionActive": 20
-      },
-      "weeklyTrend": "up",
-      "rsi": 65.1,
-      "macdDirection": "rising",
-      "weeklyAdx": 14.4,
-      "choppinessIdx": 53.3,
-      "daysToEarnings": null,
-      "earningsBlackout": false,
-      "lastClose": 45.16999816894531,
-      "dailySma50": 43.59,
-      "dailySma200": 43.62,
-      "rsi50Target": 43.94,
-      "note": null,
-      "transitionedFrom": "IDLE"
-    },
-    {
       "symbol": "V",
       "status": "APPROACHING_SHORT",
       "direction": null,
@@ -264,7 +238,7 @@
       "rsi": 66.6,
       "macdDirection": "rising",
       "weeklyAdx": 38.6,
-      "choppinessIdx": 40.9,
+      "choppinessIdx": 41,
       "daysToEarnings": null,
       "earningsBlackout": false,
       "lastClose": 447.4100036621094,
@@ -272,7 +246,33 @@
       "dailySma200": 361.86,
       "rsi50Target": 427.52,
       "note": null,
-      "transitionedFrom": "IDLE"
+      "transitionedFrom": null
+    },
+    {
+      "symbol": "XLRE",
+      "status": "APPROACHING_SHORT",
+      "direction": null,
+      "score": 70,
+      "scoreBreakdown": {
+        "weeklyTrendDirection": 14,
+        "weeklyAdxHealthyBand": 17.5,
+        "dailyChoppinessLow": 2.3,
+        "historicalExtremes": 16.7,
+        "meanReversionActive": 20
+      },
+      "weeklyTrend": "up",
+      "rsi": 65.1,
+      "macdDirection": "rising",
+      "weeklyAdx": 14.4,
+      "choppinessIdx": 53.4,
+      "daysToEarnings": null,
+      "earningsBlackout": false,
+      "lastClose": 45.16999816894531,
+      "dailySma50": 43.59,
+      "dailySma200": 43.62,
+      "rsi50Target": 43.94,
+      "note": null,
+      "transitionedFrom": null
     },
     {
       "symbol": "IBM",
@@ -298,7 +298,7 @@
       "dailySma200": 246.13,
       "rsi50Target": 265.95,
       "note": null,
-      "transitionedFrom": "IDLE"
+      "transitionedFrom": null
     },
     {
       "symbol": "DIS",
@@ -324,7 +324,7 @@
       "dailySma200": 106.95,
       "rsi50Target": 128.03,
       "note": null,
-      "transitionedFrom": "IDLE"
+      "transitionedFrom": null
     },
     {
       "symbol": "DE",
@@ -480,7 +480,7 @@
       "dailySma200": 110.34,
       "rsi50Target": 86.95,
       "note": null,
-      "transitionedFrom": "APPROACHING_LONG"
+      "transitionedFrom": null
     },
     {
       "symbol": "SLV",
@@ -672,7 +672,7 @@
       "scoreBreakdown": {
         "weeklyTrendDirection": 20,
         "weeklyAdxHealthyBand": 20,
-        "dailyChoppinessLow": 8.9,
+        "dailyChoppinessLow": 9,
         "historicalExtremes": 25,
         "meanReversionActive": 20
       },
@@ -974,7 +974,7 @@
       "dailySma200": 22.81,
       "rsi50Target": 23.21,
       "note": null,
-      "transitionedFrom": "APPROACHING_LONG"
+      "transitionedFrom": null
     },
     {
       "symbol": "NUGT",
@@ -984,7 +984,7 @@
       "scoreBreakdown": {
         "weeklyTrendDirection": 20,
         "weeklyAdxHealthyBand": 9.7,
-        "dailyChoppinessLow": 14.7,
+        "dailyChoppinessLow": 14.8,
         "historicalExtremes": 25,
         "meanReversionActive": 20
       },
@@ -1616,7 +1616,7 @@
       "rsi": 52.4,
       "macdDirection": "rising",
       "weeklyAdx": 15.5,
-      "choppinessIdx": 40.1,
+      "choppinessIdx": 40,
       "daysToEarnings": null,
       "earningsBlackout": false,
       "lastClose": 79.83999633789062,
@@ -1790,7 +1790,7 @@
       "scoreBreakdown": {
         "weeklyTrendDirection": 20,
         "weeklyAdxHealthyBand": 10.9,
-        "dailyChoppinessLow": 5.9,
+        "dailyChoppinessLow": 6,
         "historicalExtremes": 16.7,
         "meanReversionActive": 20
       },
@@ -2232,7 +2232,7 @@
       "scoreBreakdown": {
         "weeklyTrendDirection": 20,
         "weeklyAdxHealthyBand": 20,
-        "dailyChoppinessLow": 4.7,
+        "dailyChoppinessLow": 4.6,
         "historicalExtremes": 0,
         "meanReversionActive": 20
       },
@@ -2734,7 +2734,7 @@
       "rsi": 63.3,
       "macdDirection": "falling",
       "weeklyAdx": 15.9,
-      "choppinessIdx": 53.7,
+      "choppinessIdx": 53.6,
       "daysToEarnings": null,
       "earningsBlackout": false,
       "lastClose": 80.6500015258789,
@@ -2742,7 +2742,7 @@
       "dailySma200": 68.78,
       "rsi50Target": 75.39,
       "note": null,
-      "transitionedFrom": "APPROACHING_SHORT"
+      "transitionedFrom": null
     },
     {
       "symbol": "TSLA",
