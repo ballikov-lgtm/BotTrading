@@ -7210,6 +7210,10 @@
     {
       "t": "2026-12-25 20:30 UTC",
       "equity": 1018.95
+    },
+    {
+      "t": "2026-12-26 00:27 UTC",
+      "equity": 1018.95
     }
   ],
   "watchlist": [
@@ -7224,7 +7228,7 @@
     "SEIUSDT",
     "TRXUSDT"
   ],
-  "last_run": "2026-12-25 20:30 UTC",
+  "last_run": "2026-12-26 00:27 UTC",
   "events_last_run": [],
   "stats": {
     "closed_trades": 3,
@@ -7236,21 +7240,21 @@
   },
   "scan": {
     "ETHUSDT": {
-      "rsi": 57.4,
-      "price": 1560.95,
-      "gap_pct": 1.8,
+      "rsi": 59.2,
+      "price": 1589.16,
+      "gap_pct": 0.4,
       "rsi_floor": 35,
       "gate_open": false,
-      "cross_ok": false,
+      "cross_ok": true,
       "gap_ok": false,
       "slope4h_up": false,
       "dslope_up": false,
       "status": "GATED"
     },
     "SOLUSDT": {
-      "rsi": 59.9,
-      "price": 61.21,
-      "gap_pct": 6.7,
+      "rsi": 57.7,
+      "price": 61.38,
+      "gap_pct": 4.4,
       "rsi_floor": 35,
       "gate_open": false,
       "cross_ok": false,
@@ -7260,9 +7264,9 @@
       "status": "GATED"
     },
     "XRPUSDT": {
-      "rsi": 62.4,
-      "price": 0.811,
-      "gap_pct": 7.6,
+      "rsi": 61.0,
+      "price": 0.819,
+      "gap_pct": 4.7,
       "rsi_floor": 35,
       "gate_open": false,
       "cross_ok": false,
@@ -7272,9 +7276,9 @@
       "status": "GATED"
     },
     "SUIUSDT": {
-      "rsi": 55.3,
-      "price": 0.5839,
-      "gap_pct": 6.7,
+      "rsi": 55.1,
+      "price": 0.5881,
+      "gap_pct": 4.9,
       "rsi_floor": 35,
       "gate_open": false,
       "cross_ok": false,
@@ -7284,21 +7288,21 @@
       "status": "GATED"
     },
     "VIRTUALUSDT": {
-      "rsi": 67.7,
-      "price": 0.3286,
+      "rsi": 62.1,
+      "price": 0.3264,
       "gap_pct": 2.2,
       "rsi_floor": 35,
       "gate_open": false,
-      "cross_ok": false,
+      "cross_ok": true,
       "gap_ok": false,
       "slope4h_up": false,
       "dslope_up": false,
       "status": "GATED"
     },
     "HYPEUSDT": {
-      "rsi": 64.8,
-      "price": 70.356,
-      "gap_pct": 6.0,
+      "rsi": 60.2,
+      "price": 69.974,
+      "gap_pct": 7.8,
       "rsi_floor": 35,
       "gate_open": true,
       "cross_ok": true,
@@ -7308,21 +7312,21 @@
       "status": "WATCHING"
     },
     "APTUSDT": {
-      "rsi": 53.5,
-      "price": 0.3539,
-      "gap_pct": 3.4,
+      "rsi": 52.6,
+      "price": 0.3538,
+      "gap_pct": 2.2,
       "rsi_floor": 35,
       "gate_open": false,
       "cross_ok": false,
-      "gap_ok": true,
+      "gap_ok": false,
       "slope4h_up": false,
       "dslope_up": false,
       "status": "GATED"
     },
     "FETUSDT": {
-      "rsi": 47.9,
-      "price": 0.0806,
-      "gap_pct": 18.3,
+      "rsi": 51.0,
+      "price": 0.0815,
+      "gap_pct": 17.2,
       "rsi_floor": 35,
       "gate_open": false,
       "cross_ok": false,
@@ -7332,9 +7336,9 @@
       "status": "GATED"
     },
     "SEIUSDT": {
-      "rsi": 52.9,
-      "price": 0.03074,
-      "gap_pct": 6.2,
+      "rsi": 54.0,
+      "price": 0.031,
+      "gap_pct": 4.6,
       "rsi_floor": 35,
       "gate_open": false,
       "cross_ok": false,
@@ -7344,12 +7348,12 @@
       "status": "GATED"
     },
     "TRXUSDT": {
-      "rsi": 66.0,
-      "price": 0.28625,
-      "gap_pct": 0.6,
+      "rsi": 63.0,
+      "price": 0.2862,
+      "gap_pct": 0.4,
       "rsi_floor": 35,
       "gate_open": false,
-      "cross_ok": false,
+      "cross_ok": true,
       "gap_ok": false,
       "slope4h_up": false,
       "dslope_up": false,
