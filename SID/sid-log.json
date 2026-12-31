@@ -1,5 +1,13 @@
 [
   {
+    "timestamp": "2026-12-31T14:31:09.562Z",
+    "kind": "tp2_close_fail",
+    "symbol": "XLE",
+    "reason": "sma50_touch",
+    "error": "Alpaca DELETE /v2/positions/XLE failed: insufficient qty available for order (requested: 9, available: 0)",
+    "reprotected": false
+  },
+  {
     "timestamp": "2026-12-30T23:56:49.084Z",
     "symbol": "XOM",
     "signal": null,
@@ -2990,12 +2998,6 @@
   {
     "timestamp": "2026-12-29T23:53:52.525Z",
     "symbol": "IWM",
-    "signal": null,
-    "reason": "No RSI/MACD entry alignment"
-  },
-  {
-    "timestamp": "2026-12-29T23:53:52.135Z",
-    "symbol": "INTC",
     "signal": null,
     "reason": "No RSI/MACD entry alignment"
   }
